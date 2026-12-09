@@ -1,0 +1,91 @@
+{
+ "tabs": [
+  {
+   "id": "p0",
+   "label": "Phase 0 \u00b7 Healthy"
+  },
+  {
+   "id": "p1",
+   "label": "Phase 1 \u00b7 B-CLL"
+  },
+  {
+   "id": "p2",
+   "label": "Phase 2 \u00b7 Quercetin"
+  },
+  {
+   "id": "p3",
+   "label": "Phase 3 \u00b7 Fludarabine"
+  },
+  {
+   "id": "cmp",
+   "label": "Compare"
+  },
+  {
+   "id": "delta",
+   "label": "What changes"
+  },
+  {
+   "id": "asm",
+   "label": "LNP design"
+  },
+  {
+   "id": "up",
+   "label": "Uptake"
+  },
+  {
+   "id": "exp",
+   "label": "Exposure"
+  },
+  {
+   "id": "rt",
+   "label": "Routes"
+  },
+  {
+   "id": "exp2",
+   "label": "Explore"
+  },
+  {
+   "id": "math",
+   "label": "Mathematics"
+  },
+  {
+   "id": "refs",
+   "label": "References"
+  }
+ ],
+ "h1": "Apoptotic Priming in Chronic Lymphocytic Leukemia: Quercetin and Fludarabine Phosphate, with an Interactive Kinetic Model",
+ "subtitle": "build 2026-12-05 \u00b7 Quercetin and Fludarabine Phosphate \u00b7 Phases 0-3 across 8 signaling pathways (C1-C8) plus the two agents",
+ "interval_default": "0",
+ "slider_defaults": {
+  "expint": "0",
+  "rtint": "0"
+ },
+ "controls": {
+  "routes priming interval": true,
+  "exposure priming interval": true,
+  "crude incidence button": "crude incidence",
+  "per treatment-month button": "per treatment-month",
+  "killed fraction readout": "Killed fraction",
+  "dose-limiting burden readout": "Dose-limiting burden"
+ },
+ "agents": [
+  "acalabrutinib",
+  "bendamustine",
+  "chlorambucil",
+  "fludarabine",
+  "ibrutinib",
+  "quercetin",
+  "venetoclax",
+  "zanubrutinib"
+ ],
+ "mspec_sha256_16": "1245f8bb7083fe68",
+ "quoted_in_captions": [
+  "0.276",
+  "611",
+  "0.261",
+  "0.460",
+  "2061",
+  "545",
+  "5.2"
+ ]
+}

@@ -1,0 +1,610 @@
+1
+00:00:04,000 --> 00:00:08,800
+Dit is een interactief kinetisch model van
+een cel bij chronische lymfatische leukemie.
+
+2
+00:00:08,800 --> 00:00:13,600
+Niets hier is een opgeslagen resultaat: elk
+getal wordt in uw browser berekend.
+
+3
+00:00:13,600 --> 00:00:17,500
+Het hoort bij twee manuscripten en gebruikt
+dezelfde vergelijkingen.
+
+4
+00:00:17,500 --> 00:00:21,400
+Deze gids gaat ervan uit dat u CLL kent en
+geen van beide artikelen hebt gelezen.
+
+5
+00:00:21,400 --> 00:00:23,350
+Begin bij het probleem.
+
+6
+00:00:23,350 --> 00:00:25,300
+Venetoclax bezet BCL-2,
+
+7
+00:00:25,300 --> 00:00:27,250
+en CLL-cellen ontsnappen daaraan door op een
+andere antiapoptotische buffer te steunen:
+
+8
+00:00:27,250 --> 00:00:29,200
+MCL-1.
+
+9
+00:00:29,200 --> 00:00:32,750
+MCL-1 is de buffer die venetoclax niet raakt,
+
+10
+00:00:32,750 --> 00:00:36,300
+en het verhogen ervan is een erkende route
+naar resistentie tegen BH3-mimetica.
+
+11
+00:00:36,300 --> 00:00:39,500
+Een middel dat MCL-1 verlaagt zou dus een
+tweede middel dat
+
+12
+00:00:39,500 --> 00:00:42,700
+activator vrijmaakt al bij lagere
+blootstelling dodelijk moeten maken.
+
+13
+00:00:42,700 --> 00:00:45,900
+Dat is de hypothese die dit model toetst.
+
+14
+00:00:45,900 --> 00:00:48,300
+Quercetine is zo'n middel.
+
+15
+00:00:48,300 --> 00:00:50,700
+Het verlaagt MCL-1 via de stabiliteit van
+boodschapper-RNA en proteasomale afbraak,
+
+16
+00:00:50,700 --> 00:00:53,100
+in primaire cellen van CLL-patiënten,
+
+17
+00:00:53,100 --> 00:00:55,500
+terwijl lymfocyten van gezonde donoren
+gespaard blijven.
+
+18
+00:00:55,500 --> 00:00:59,067
+Het is nog nooit in een studie aan een
+CLL-patiënt gegeven.
+
+19
+00:00:59,067 --> 00:01:02,633
+Geen mislukte hypothese, maar een ongetoetste,
+
+20
+00:01:02,633 --> 00:01:06,200
+en de belemmering die de onderzoekers zelf
+noemen is farmacokinetisch.
+
+21
+00:01:06,200 --> 00:01:10,500
+Daarom gaat de helft van deze toepassing over
+toediening.
+
+22
+00:01:10,500 --> 00:01:14,800
+Het voorgestelde middel sluit precies aan bij
+de reden waarom het middel is blijven steken.
+
+23
+00:01:14,800 --> 00:01:19,100
+Dan nu de bewering, nauw geformuleerd.
+Quercetine alleen doodt vrijwel niets:
+
+24
+00:01:19,100 --> 00:01:23,400
+vier duizendsten van de populatie, en geen
+dosis tilt dat boven de vijf.
+
+25
+00:01:23,400 --> 00:01:26,950
+Venetoclax met fludarabine doodt ruwweg het
+dubbele van quercetine met fludarabine.
+
+26
+00:01:26,950 --> 00:01:30,500
+Dat wordt hier toegegeven in plaats van
+weggemoffeld.
+
+27
+00:01:30,500 --> 00:01:33,467
+De bewering gaat over doelmatigheid, niet
+over potentie.
+
+28
+00:01:33,467 --> 00:01:36,433
+De toxiciteit van quercetine treft nier, hart
+en maag-darmkanaal,
+
+29
+00:01:36,433 --> 00:01:39,400
+en brengt in het geheel geen hematologische
+last mee.
+
+30
+00:01:39,400 --> 00:01:43,150
+Elk schema waaraan het wordt toegevoegd is
+hematologisch dosislimiterend.
+
+31
+00:01:43,150 --> 00:01:46,900
+Het voegt dus doding toe zonder het plafond
+te verhogen dat de dosis bepaalt.
+
+32
+00:01:46,900 --> 00:01:50,333
+Daarmee wordt het argument op één grootheid
+weerlegbaar.
+
+33
+00:01:50,333 --> 00:01:53,767
+Zou de beenmerglast van quercetine zelf 63
+eenheden op deze schaal bereiken,
+
+34
+00:01:53,767 --> 00:01:57,200
+dan zou het voordeel boven fludarabine alleen
+volledig verdwijnen.
+
+35
+00:01:57,200 --> 00:02:00,400
+Eén fase-eenstudie, eenenvijftig patiënten in
+1996,
+
+36
+00:02:00,400 --> 00:02:03,600
+is het enige menselijke doseringsbewijs voor
+dat getal.
+
+37
+00:02:03,600 --> 00:02:06,800
+Dat getal verstevigen is het waardevolste
+experiment dat nog rest.
+
+38
+00:02:06,800 --> 00:02:09,533
+Nu het mechanisme zelf.
+
+39
+00:02:09,533 --> 00:02:12,267
+Fase 0 is een gezonde rijpe B-cel,
+
+40
+00:02:12,267 --> 00:02:15,000
+getekend met uitsluitend de componenten waar
+het argument om draait.
+
+41
+00:02:15,000 --> 00:02:18,200
+Fase 1 is een CLL-cel in haar niche.
+
+42
+00:02:18,200 --> 00:02:21,400
+Overlevingssignalen komen van buiten via
+meerdere ligandafhankelijke routes,
+
+43
+00:02:21,400 --> 00:02:24,600
+en zij houden MCL-1 omhoog.
+
+44
+00:02:24,600 --> 00:02:27,700
+Fase 2 is de voorbereiding.
+
+45
+00:02:27,700 --> 00:02:30,800
+Quercetine verlaagt MCL-1, de buffer die de
+eigen doodssignalen van de cel opvangt.
+
+46
+00:02:30,800 --> 00:02:33,900
+Elke oranje Q markeert een doelwit dat het
+blokkeert.
+
+47
+00:02:33,900 --> 00:02:38,200
+Fase 3 is de uitvoering. Fludarabine verhoogt
+de activatorvoorraad.
+
+48
+00:02:38,200 --> 00:02:42,500
+Omdat de buffer al verlaagd is, kan de
+activator vrij op de effectoren inwerken.
+
+49
+00:02:42,500 --> 00:02:46,050
+Dat is de complementariteit die de titel
+claimt.
+
+50
+00:02:46,050 --> 00:02:49,600
+Geen van beide middelen doet het werk van het
+andere, en geen van beide volstaat alleen.
+
+51
+00:02:49,600 --> 00:02:52,467
+Elke bel is gekleurd naar haar activiteit,
+
+52
+00:02:52,467 --> 00:02:55,333
+van geblokkeerd in grijs tot hyperactief in
+rood.
+
+53
+00:02:55,333 --> 00:02:58,200
+Blauwe pijlen activeren, rode balken remmen.
+
+54
+00:02:58,200 --> 00:03:02,850
+Een doorgetrokken pijl berust op direct
+bewijs. Een onderbroken pijl is een voorstel.
+
+55
+00:03:02,850 --> 00:03:07,500
+Alles wat vervaagd is speelt geen rol in de
+fase die u bekijkt.
+
+56
+00:03:07,500 --> 00:03:10,233
+Klik op een willekeurig knooppunt en de
+notities openen zich:
+
+57
+00:03:10,233 --> 00:03:12,967
+de toestand in alle vier fasen, het
+mechanisme,
+
+58
+00:03:12,967 --> 00:03:15,700
+en de collegiaal getoetste bronnen erachter.
+
+59
+00:03:15,700 --> 00:03:19,800
+Vergelijken zet de fasen naast elkaar.
+
+60
+00:03:19,800 --> 00:03:23,900
+Vink er twee, drie of vier aan en leg ze over
+elkaar, op een rij of in een raster.
+
+61
+00:03:23,900 --> 00:03:27,450
+Wat verandert brengt dat terug tot een lijst:
+
+62
+00:03:27,450 --> 00:03:31,000
+alleen de knooppunten waarvan de toestand
+verschilt tussen de gekozen fasen.
+
+63
+00:03:31,000 --> 00:03:34,333
+Hier begint het deel over toediening.
+
+64
+00:03:34,333 --> 00:03:37,667
+Beide middelen reizen in een
+lipidenanodeeltje gericht op ROR1,
+
+65
+00:03:37,667 --> 00:03:41,000
+een receptor die CLL-cellen dragen en normale
+B-cellen niet.
+
+66
+00:03:41,000 --> 00:03:45,450
+De opname hangt af van wat de cel bereikt en
+wat eenmaal binnen aan het endosoom ontsnapt.
+
+67
+00:03:45,450 --> 00:03:49,900
+Beide zijn verliezen, en beide zijn
+ontwerpvariabelen.
+
+68
+00:03:49,900 --> 00:03:53,100
+Blootstelling vertaalt dat naar concentratie
+tegen de tijd.
+
+69
+00:03:53,100 --> 00:03:56,300
+Inkapseling doet in dit model maar één ding:
+
+70
+00:03:56,300 --> 00:03:59,500
+zij vervangt een piek door een langzaam
+vrijgevend depot.
+
+71
+00:03:59,500 --> 00:04:03,800
+Routes vergelijkt vrije infusie, een
+ongericht deeltje en een gericht deeltje.
+
+72
+00:04:03,800 --> 00:04:08,100
+Richten verdrievoudigt ruwweg het aandeel
+cellen dat beide geneesmiddelen krijgt.
+
+73
+00:04:08,100 --> 00:04:12,000
+Dit is het onderscheid dat het gemakkelijkst
+verkeerd wordt begrepen.
+
+74
+00:04:12,000 --> 00:04:15,900
+De combinatie-index hoort bij het
+geneesmiddelenpaar en bij hun mechanismen.
+
+75
+00:04:15,900 --> 00:04:19,233
+Toediening verandert die niet.
+
+76
+00:04:19,233 --> 00:04:22,567
+Wat toediening wel verandert is hoeveel
+cellen de combinatie überhaupt ondergaan,
+
+77
+00:04:22,567 --> 00:04:25,900
+en dat is een andere grootheid met een ander
+middel.
+
+78
+00:04:25,900 --> 00:04:28,767
+De regel die eruit volgt:
+
+79
+00:04:28,767 --> 00:04:31,633
+kapsel het middel in waarvan het effect zich
+met de blootstelling opbouwt,
+
+80
+00:04:31,633 --> 00:04:34,500
+en geef als bolus het middel waarvan het
+effect de momentane bezetting volgt.
+
+81
+00:04:34,500 --> 00:04:38,250
+Verkennen opent het model. Acht middelen in
+drie mechanismeklassen:
+
+82
+00:04:38,250 --> 00:04:42,000
+MCL-1 verlagen, BCL-2 bezetten, of de
+activator verhogen.
+
+83
+00:04:42,000 --> 00:04:46,650
+Quercetine met fludarabine doodt 0,276 van de
+populatie,
+
+84
+00:04:46,650 --> 00:04:51,300
+tegen een last van 611 op het hematologische
+systeem, dat de dosis begrenst.
+
+85
+00:04:51,300 --> 00:04:54,400
+Geef fludarabine achttien uur later in plaats
+van tegelijk,
+
+86
+00:04:54,400 --> 00:04:57,500
+en de gedode fractie daalt tot 0,261.
+
+87
+00:04:57,500 --> 00:05:00,600
+De doses spreiden maakt het schema slechter,
+niet beter.
+
+88
+00:05:00,600 --> 00:05:04,633
+Het optimale interval is nul, en de reden is
+een verschil in tijdschalen.
+
+89
+00:05:04,633 --> 00:05:08,667
+De buffer daalt binnen ongeveer twee uur,
+
+90
+00:05:08,667 --> 00:05:12,700
+terwijl de activator nog binnenkomt, zodat de
+volgorde vanzelf ontstaat.
+
+91
+00:05:12,700 --> 00:05:17,150
+Voeg venetoclax toe en de gedode fractie
+stijgt naar 0,460.
+
+92
+00:05:17,150 --> 00:05:21,600
+De last eveneens, van 611 naar 2061. Meer
+doding, betaald met meer toxiciteit.
+
+93
+00:05:21,600 --> 00:05:25,150
+Wissel nu van toxiciteitsgrondslag.
+
+94
+00:05:25,150 --> 00:05:28,700
+Geteld per behandelmaand in plaats van als
+ruwe incidentie leest dezelfde last als 545.
+
+95
+00:05:28,700 --> 00:05:31,375
+En daarmee verschuift het dosislimiterende
+systeem,
+
+96
+00:05:31,375 --> 00:05:34,050
+van hematologisch naar cardiaal en pulmonaal.
+
+97
+00:05:34,050 --> 00:05:36,725
+De conventie verschuift niet alleen het getal,
+
+98
+00:05:36,725 --> 00:05:39,400
+zij verschuift welk orgaan de dosis bepaalt.
+
+99
+00:05:39,400 --> 00:05:43,567
+De studies achter deze vectoren liepen van
+0,74 tot 38,3 maanden,
+
+100
+00:05:43,567 --> 00:05:47,733
+een factor vijftig, zodat de twee conventies
+werkelijk uiteenlopen.
+
+101
+00:05:47,733 --> 00:05:51,900
+De artikelen rapporteren beide en steunen
+alleen op wat onder beide standhoudt.
+
+102
+00:05:51,900 --> 00:05:54,767
+Wiskunde zet het model uiteen:
+
+103
+00:05:54,767 --> 00:05:57,633
+twee buffers, één activatorvoorraad,
+
+104
+00:05:57,633 --> 00:06:00,500
+de vrije activator opgelost via competitieve
+binding, en een hazard die deze volgt.
+
+105
+00:06:00,500 --> 00:06:04,300
+Eén parameter is gefit, de hazardschaal,
+
+106
+00:06:04,300 --> 00:06:08,100
+zo gekozen dat fludarabine alleen een kwart
+van de cellen doodt.
+
+107
+00:06:08,100 --> 00:06:11,900
+Elk ander getal op deze pagina is een
+voorspelling, geen fit.
+
+108
+00:06:11,900 --> 00:06:14,675
+Deze tabel brengt de doelmatigheidsclaim op
+één plek samen.
+
+109
+00:06:14,675 --> 00:06:17,450
+Gerangschikt naar doding per eenheid
+dosislimiterende
+
+110
+00:06:17,450 --> 00:06:20,225
+last gaat fludarabine met ingekapselde
+quercetine voorop,
+
+111
+00:06:20,225 --> 00:06:23,000
+met 0,452 tegen 0,409 voor fludarabine alleen.
+
+112
+00:06:23,000 --> 00:06:25,675
+Let op wat die rangschikking niet is.
+
+113
+00:06:25,675 --> 00:06:28,350
+De gedode fracties in dezelfde tabel zijn
+bescheiden,
+
+114
+00:06:28,350 --> 00:06:31,025
+en de venetoclaxcombinaties overtreffen ze in
+cytoreductie.
+
+115
+00:06:31,025 --> 00:06:33,700
+Doelmatigheid en potentie ordenen
+verschillend.
+
+116
+00:06:33,700 --> 00:06:37,600
+Deze pagina komt overeen met de
+referentie-implementatie tot op 5,
+
+117
+00:06:37,600 --> 00:06:41,500
+2 delen per miljoen van de gedode fractie,
+over 161 combinaties.
+
+118
+00:06:41,500 --> 00:06:44,550
+Elke bewering in de figuren is van een bron
+voorzien,
+
+119
+00:06:44,550 --> 00:06:47,600
+en de referenties staan hier met links.
+
+120
+00:06:47,600 --> 00:06:51,867
+De beperkingen, onomwonden gezegd.
+
+121
+00:06:51,867 --> 00:06:56,133
+Dit is een kinetisch model, geijkt aan
+gepubliceerde overlevingscurven uit studies.
+
+122
+00:06:56,133 --> 00:07:00,400
+Het is geen experiment, en geen onderdeel
+ervan is in een dier of een patiënt getoetst.
+
+123
+00:07:00,400 --> 00:07:02,975
+De parameters van de middelen komen uit de
+literatuur, niet uit dit laboratorium,
+
+124
+00:07:02,975 --> 00:07:05,550
+en de biologische beschikbaarheid van
+quercetine is een
+
+125
+00:07:05,550 --> 00:07:08,125
+belemmering die het toedieningssysteem beoogt
+op te lossen,
+
+126
+00:07:08,125 --> 00:07:10,700
+niet een die het aantoonbaar oplost.
+
+127
+00:07:10,700 --> 00:07:12,925
+Het model,
+
+128
+00:07:12,925 --> 00:07:15,150
+de parameters en deze pagina zijn gearchiveerd
+
+129
+00:07:15,150 --> 00:07:17,375
+met een digitale objectidentificatie.
+
+130
+00:07:17,375 --> 00:07:19,600
+De twee manuscripten zetten het kader
+volledig uiteen.

@@ -1,0 +1,76 @@
+# Tells the author when the app has changed in a way that makes the video guide
+# stale. It does NOT regenerate the video: regenerating is a deliberate step the
+# author consents to, and a workflow that quietly rebuilt a narrated artefact on
+# every push would spend effort nobody asked for.
+#
+# The notification is the job failing. GitHub emails the author on a failed run
+# of a workflow they pushed, so no secrets, no webhook and no third party are
+# needed. The failure is informational; it blocks nothing, because Pages deploys
+# from its own workflow.
+name: Video freshness
+
+"on":
+  push:
+    paths:
+      - 'index.html'
+      - 'video/fingerprint.json'
+      - 'tools/video_fingerprint.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Does the app still match the video?
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Compare the app against the recorded fingerprint
+        id: fp
+        run: |
+          set +e
+          python3 tools/video_fingerprint.py | tee result.txt
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Summarise
+        run: |
+          {
+            echo "## Video freshness"
+            echo
+            if [ "${{ steps.fp.outputs.status }}" = "0" ]; then
+              echo "The app still matches the video guide. Nothing to do."
+            else
+              echo "**The video guide looks stale.** The app changed in a way the video shows."
+              echo
+              echo '```'
+              cat result.txt
+              echo '```'
+              echo
+              echo "Nothing has been regenerated. To refresh it, on a machine with the"
+              echo "repository checked out and the app being served locally:"
+              echo
+              echo '```sh'
+              echo "python3 -m http.server 8790 &      # serve the app"
+              echo "node tools/capture.js              # recapture every frame"
+              echo "python3 tools/build.py             # rebuild video, captions, player"
+              echo "python3 tools/video_fingerprint.py --write"
+              echo '```'
+              echo
+              echo "Translated captions live in \`tools/tr/*.json\`. If a caption's wording"
+              echo "changed, the English file is correct and the other eighteen are not;"
+              echo "they are machine translations and are labelled as such in the player."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail if the video is stale, so the author is notified
+        if: steps.fp.outputs.status != '0'
+        run: |
+          echo "::error title=Video guide is stale::$(head -1 result.txt)"
+          exit 1

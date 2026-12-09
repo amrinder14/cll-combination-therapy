@@ -1,0 +1,6 @@
+{
+  "format": "cll-settings-1",
+  "version": 1,
+  "note": "Site defaults for the hosted copy. The app reads this on each visit, so editing it here changes the defaults every reader sees without rebuilding index.html. An empty settings object means the app's built-in defaults apply.",
+  "settings": {}
+}

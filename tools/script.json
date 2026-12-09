@@ -1,0 +1,368 @@
+{
+ "title": "Apoptotic Priming in Chronic Lymphocytic Leukemia",
+ "claim": "MCL-1-directed priming combinations",
+ "gloss": "Why lowering one anti-apoptotic buffer makes a second agent lethal at lower exposure",
+ "subtitle": "Quercetin and fludarabine phosphate \u00b7 a guide to the interactive kinetic model",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "chapters": [
+  {
+   "id": "intro",
+   "title": "What this is",
+   "steps": [
+    {
+     "do": "tab",
+     "arg": "p0",
+     "hold": 9.6,
+     "cap": "This is an interactive kinetic model of a chronic lymphocytic leukemia cell. Nothing here is a stored result: every number is computed in your browser."
+    },
+    {
+     "do": "wait",
+     "hold": 7.8,
+     "cap": "It accompanies two manuscripts and uses their equations. This guide assumes you know CLL and have not read either paper."
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "title": "The problem the work addresses",
+   "steps": [
+    {
+     "do": "tab",
+     "arg": "p1",
+     "hold": 7.8,
+     "cap": "Start with the problem. Venetoclax occupies BCL-2, and CLL cells escape it by leaning on a different anti-apoptotic buffer: MCL-1."
+    },
+    {
+     "do": "wait",
+     "hold": 7.1,
+     "cap": "MCL-1 is the buffer venetoclax does not touch, and raising it is a recognized route to BH3-mimetic resistance."
+    },
+    {
+     "do": "wait",
+     "hold": 9.6,
+     "cap": "So an agent that lowers MCL-1 should make a second agent that releases activator lethal at lower exposure. That is the hypothesis this model tests."
+    },
+    {
+     "do": "wait",
+     "hold": 9.6,
+     "cap": "Quercetin is such an agent. It lowers MCL-1 through messenger RNA stability and proteasomal degradation, in primary CLL patient cells, while sparing healthy donor lymphocytes."
+    },
+    {
+     "do": "wait",
+     "hold": 10.7,
+     "cap": "It has never been given to a CLL patient in a trial. Not a failed hypothesis, an untested one, and the obstacle its own investigators name is pharmacokinetic."
+    },
+    {
+     "do": "wait",
+     "hold": 8.6,
+     "cap": "Which is why half of this app is about delivery. The proposed remedy is matched to the specific reason the agent stalled."
+    }
+   ]
+  },
+  {
+   "id": "claim",
+   "title": "What is claimed, and what is not",
+   "steps": [
+    {
+     "do": "tab",
+     "arg": "p1",
+     "hold": 8.6,
+     "cap": "Now the claim, stated narrowly. Quercetin alone kills almost nothing: four thousandths of the population, and no dose raises it past five."
+    },
+    {
+     "do": "wait",
+     "hold": 7.1,
+     "cap": "Venetoclax with fludarabine kills roughly twice what quercetin with fludarabine kills. That is conceded here rather than buried."
+    },
+    {
+     "do": "wait",
+     "hold": 8.9,
+     "cap": "The claim is efficiency, not potency. Quercetin's toxicity falls on renal, cardiac and gastrointestinal systems, and it carries no hematological burden at all."
+    },
+    {
+     "do": "wait",
+     "hold": 7.5,
+     "cap": "Every regimen it joins is hematologically dose-limited. So it adds kill without raising the ceiling that sets the dose."
+    },
+    {
+     "do": "wait",
+     "hold": 10.3,
+     "cap": "That makes the argument falsifiable in one quantity. If quercetin's own marrow burden reached 63 units on this scale, the advantage over fludarabine alone would disappear entirely."
+    },
+    {
+     "do": "wait",
+     "hold": 9.6,
+     "cap": "One phase one study, fifty-one patients in 1996, is the only human dosing evidence for that number. Strengthening it is the most valuable experiment left."
+    }
+   ]
+  },
+  {
+   "id": "phases",
+   "title": "The four phases",
+   "steps": [
+    {
+     "do": "tab",
+     "arg": "p0",
+     "hold": 8.2,
+     "cap": "Now the mechanism itself. Phase 0 is a healthy mature B cell, drawn with only the components the argument turns on."
+    },
+    {
+     "do": "tab",
+     "arg": "p1",
+     "hold": 9.6,
+     "cap": "Phase 1 is a CLL cell in its niche. Survival signals arrive from outside through several ligand-dependent pathways, and they are what hold MCL-1 up."
+    },
+    {
+     "do": "tab",
+     "arg": "p2",
+     "hold": 9.3,
+     "cap": "Phase 2 is priming. Quercetin lowers MCL-1, the buffer that absorbs the cell's own death signals. Each orange Q marks a target it blocks."
+    },
+    {
+     "do": "tab",
+     "arg": "p3",
+     "hold": 8.6,
+     "cap": "Phase 3 is execution. Fludarabine raises the activator pool. With the buffer already down, the activator is free to engage the effectors."
+    },
+    {
+     "do": "wait",
+     "hold": 7.1,
+     "cap": "That is the complementarity the title claims. Neither agent does the other's job, and neither alone is sufficient."
+    }
+   ]
+  },
+  {
+   "id": "reading",
+   "title": "Reading the figure",
+   "steps": [
+    {
+     "do": "tab",
+     "arg": "p2",
+     "hold": 8.6,
+     "cap": "Every bubble is colored by its activity, from blocked in gray through to hyperactive in red. Blue arrows activate, red bars inhibit."
+    },
+    {
+     "do": "wait",
+     "hold": 9.3,
+     "cap": "A solid arrow rests on direct evidence. A dashed arrow is proposed. Anything faded is not involved in the phase you are looking at."
+    },
+    {
+     "do": "wait",
+     "hold": 8.2,
+     "cap": "Click any node and its notes open: its state in all four phases, the mechanism, and the peer-reviewed sources behind it."
+    }
+   ]
+  },
+  {
+   "id": "compare",
+   "title": "Comparing phases",
+   "steps": [
+    {
+     "do": "tab",
+     "arg": "cmp",
+     "hold": 8.2,
+     "cap": "Compare places the phases side by side. Tick two, three or four, then overlay them, line them up, or grid them."
+    },
+    {
+     "do": "tab",
+     "arg": "delta",
+     "hold": 7.1,
+     "cap": "What Changes reduces that to a list: only the nodes whose state differs between the phases you chose."
+    }
+   ]
+  },
+  {
+   "id": "delivery",
+   "title": "Getting the drugs in",
+   "steps": [
+    {
+     "do": "tab",
+     "arg": "asm",
+     "hold": 10.0,
+     "cap": "The delivery half starts here. Both agents ride in a lipid nanoparticle targeted to ROR1, a receptor CLL cells carry and normal B cells do not."
+    },
+    {
+     "do": "tab",
+     "arg": "up",
+     "hold": 8.9,
+     "cap": "Uptake follows what reaches the cell and what escapes the endosome once it is inside. Both are losses, and both are design variables."
+    },
+    {
+     "do": "tab",
+     "arg": "exp",
+     "hold": 9.6,
+     "cap": "Exposure turns that into concentration against time. Encapsulation does one thing only in this model: it replaces a peak with a depot that releases slowly."
+    }
+   ]
+  },
+  {
+   "id": "routes",
+   "title": "Routes, and why timing is not the lever",
+   "steps": [
+    {
+     "do": "tab",
+     "arg": "rt",
+     "hold": 8.6,
+     "cap": "Routes compares free infusion, an untargeted particle and a targeted one. Targeting roughly triples the share of cells that receive both drugs."
+    },
+    {
+     "do": "wait",
+     "hold": 7.8,
+     "cap": "This is the distinction most easily got wrong. The combination index belongs to the drug pair and to their mechanisms."
+    },
+    {
+     "do": "wait",
+     "hold": 10.0,
+     "cap": "Delivery does not change it. What delivery changes is how many cells experience the combination at all, which is a different quantity with a different remedy."
+    },
+    {
+     "do": "wait",
+     "hold": 8.6,
+     "cap": "The rule that falls out: encapsulate an agent whose effect accumulates with exposure, give one that follows instantaneous occupancy as a bolus."
+    }
+   ]
+  },
+  {
+   "id": "explore",
+   "title": "Build a combination",
+   "steps": [
+    {
+     "do": "tab",
+     "arg": "exp2",
+     "expect": {
+      "killed": "0.276",
+      "burden": "611"
+     },
+     "hold": 7.5,
+     "cap": "Explore opens the model up. Eight agents across three mechanism classes: lower MCL-1, occupy BCL-2, or raise the activator."
+    },
+    {
+     "do": "wait",
+     "expect": {
+      "killed": "0.276",
+      "burden": "611"
+     },
+     "hold": 9.3,
+     "cap": "Quercetin with fludarabine kills 0.276 of the population, against a burden of 611 on the hematological system, which is the one limiting the dose."
+    },
+    {
+     "do": "delay",
+     "arg": "fludarabine",
+     "val": 18,
+     "expect": {
+      "killed": "0.261"
+     },
+     "hold": 9.3,
+     "cap": "Give fludarabine eighteen hours later rather than together, and the killed fraction falls to 0.261. Spacing the doses makes the regimen worse, not better."
+    },
+    {
+     "do": "delay",
+     "arg": "fludarabine",
+     "val": 0,
+     "expect": {
+      "killed": "0.276"
+     },
+     "hold": 12.1,
+     "cap": "The optimum interval is zero, and the reason is a timescale mismatch. The buffer falls within about two hours, while the activator is still arriving, so the sequence happens on its own."
+    },
+    {
+     "do": "check",
+     "arg": "venetoclax",
+     "expect": {
+      "killed": "0.460",
+      "burden": "2061"
+     },
+     "hold": 8.9,
+     "cap": "Add venetoclax and the killed fraction rises to 0.460. So does the burden, from 611 to 2061. More kill, bought with more toxicity."
+    },
+    {
+     "do": "basis",
+     "expect": {
+      "killed": "0.460",
+      "burden": "545"
+     },
+     "hold": 7.1,
+     "cap": "Now switch the toxicity basis. Counted per treatment-month rather than by crude incidence, that same burden reads 545."
+    },
+    {
+     "do": "wait",
+     "expect": {
+      "burden": "545"
+     },
+     "hold": 10.7,
+     "cap": "And the dose-limiting system changes with it, from hematological to cardiac and pulmonary. The convention does not merely move the number, it moves which organ sets the dose."
+    },
+    {
+     "do": "wait",
+     "expect": {
+      "burden": "545"
+     },
+     "hold": 12.5,
+     "cap": "The trials behind these vectors ran from 0.74 months to 38.3, a factor of fifty, so the two conventions genuinely disagree. The papers report both and rest only on what holds under either."
+    }
+   ]
+  },
+  {
+   "id": "math",
+   "title": "Where the numbers come from",
+   "steps": [
+    {
+     "do": "tab",
+     "arg": "math",
+     "hold": 8.6,
+     "cap": "Mathematics sets out the model: two buffers, one activator pool, free activator solved by competitive binding, and a hazard that follows it."
+    },
+    {
+     "do": "wait",
+     "hold": 11.4,
+     "cap": "One parameter is fitted, the hazard scale, set so that fludarabine alone kills a quarter of the cells. Every other number on this page is a prediction, not a fit."
+    },
+    {
+     "do": "scrollel",
+     "arg": "Fludarabine + Encapsulated Quercetin",
+     "hold": 11.1,
+     "cap": "This table is the efficiency claim in one place. Ranked by kill per unit of dose-limiting burden, fludarabine with encapsulated quercetin leads, at 0.452 against 0.409 for fludarabine alone."
+    },
+    {
+     "do": "wait",
+     "hold": 10.7,
+     "cap": "Note what that ranking is not. The killed fractions in the same table are modest, and venetoclax pairings beat them on cytoreduction. Efficiency and potency are different orderings."
+    },
+    {
+     "do": "wait",
+     "hold": 7.8,
+     "cap": "This page agrees with the reference implementation to within 5.2 parts in a million of killed fraction, across 161 combinations."
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "title": "Limits and sources",
+   "steps": [
+    {
+     "do": "tab",
+     "arg": "refs",
+     "hold": 6.1,
+     "cap": "Every claim in the figures is sourced, and the references are listed here with links."
+    },
+    {
+     "do": "wait",
+     "hold": 12.8,
+     "cap": "The limits, stated plainly. This is a kinetic model calibrated against published trial survival curves. It is not an experiment, and no part of it has been tested in an animal or a patient."
+    },
+    {
+     "do": "wait",
+     "hold": 10.3,
+     "cap": "The agent parameters come from the literature, not this laboratory, and quercetin's bioavailability is an obstacle the delivery system is proposed to solve, not shown to solve."
+    },
+    {
+     "do": "wait",
+     "hold": 8.9,
+     "cap": "The model, the parameters and this page are archived with a digital object identifier. The two manuscripts set out the framework in full."
+    }
+   ]
+  }
+ ]
+}

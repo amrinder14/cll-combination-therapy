@@ -1,0 +1,528 @@
+WEBVTT
+
+00:00:04.000 --> 00:00:08.800
+Este es un modelo cinético interactivo de una
+célula de leucemia linfocítica crónica.
+
+00:00:08.800 --> 00:00:13.600
+Aquí nada está almacenado: todas las cifras
+se calculan en tu navegador.
+
+00:00:13.600 --> 00:00:16.200
+Acompaña a dos manuscritos y emplea sus
+mismas ecuaciones.
+
+00:00:16.200 --> 00:00:18.800
+Esta guía da por supuesto que conoces la LLC y
+
+00:00:18.800 --> 00:00:21.400
+que no has leído ninguno de los dos artículos.
+
+00:00:21.400 --> 00:00:23.350
+Partamos del problema.
+
+00:00:23.350 --> 00:00:25.300
+El venetoclax ocupa BCL-2,
+
+00:00:25.300 --> 00:00:27.250
+y las células de LLC lo esquivan recurriendo
+a otro amortiguador antiapoptótico:
+
+00:00:27.250 --> 00:00:29.200
+MCL-1.
+
+00:00:29.200 --> 00:00:32.750
+MCL-1 es el amortiguador que el venetoclax no
+toca,
+
+00:00:32.750 --> 00:00:36.300
+y su elevación constituye una vía reconocida
+de resistencia a los miméticos de BH3.
+
+00:00:36.300 --> 00:00:39.500
+Así pues, un fármaco que rebaje MCL-1 debería
+volver letal,
+
+00:00:39.500 --> 00:00:42.700
+con menor exposición, a un segundo fármaco
+que libere activador.
+
+00:00:42.700 --> 00:00:45.900
+Esa es la hipótesis que examina este modelo.
+
+00:00:45.900 --> 00:00:48.300
+La quercetina es uno de esos fármacos.
+
+00:00:48.300 --> 00:00:50.700
+Rebaja MCL-1 a través de la estabilidad del
+
+00:00:50.700 --> 00:00:53.100
+ARN mensajero y de la degradación
+proteasómica,
+
+00:00:53.100 --> 00:00:55.500
+en células primarias de pacientes con LLC,
+respetando los linfocitos de donantes sanos.
+
+00:00:55.500 --> 00:00:59.067
+Jamás se ha administrado a un paciente con
+LLC dentro de un ensayo.
+
+00:00:59.067 --> 00:01:02.633
+No es una hipótesis fracasada, sino una
+hipótesis sin ensayar,
+
+00:01:02.633 --> 00:01:06.200
+y el obstáculo que señalan sus propios
+investigadores es farmacocinético.
+
+00:01:06.200 --> 00:01:10.500
+De ahí que la mitad de esta herramienta verse
+sobre la administración.
+
+00:01:10.500 --> 00:01:14.800
+El remedio propuesto se ajusta al motivo
+concreto por el que el fármaco quedó detenido.
+
+00:01:14.800 --> 00:01:17.667
+Vayamos ahora a la afirmación, formulada con
+cautela.
+
+00:01:17.667 --> 00:01:20.533
+La quercetina por sí sola apenas mata:
+
+00:01:20.533 --> 00:01:23.400
+cuatro milésimas de la población, y ninguna
+dosis la eleva por encima de cinco.
+
+00:01:23.400 --> 00:01:26.950
+El venetoclax con fludarabina mata en torno
+al doble que la quercetina con fludarabina.
+
+00:01:26.950 --> 00:01:30.500
+Se reconoce aquí en lugar de disimularlo.
+
+00:01:30.500 --> 00:01:33.467
+La afirmación es de eficiencia, no de
+potencia.
+
+00:01:33.467 --> 00:01:36.433
+La toxicidad de la quercetina recae en los
+sistemas renal,
+
+00:01:36.433 --> 00:01:39.400
+cardíaco y digestivo, y no comporta carga
+hematológica alguna.
+
+00:01:39.400 --> 00:01:43.150
+Todas las pautas a las que se incorpora están
+limitadas por la toxicidad hematológica.
+
+00:01:43.150 --> 00:01:46.900
+De modo que añade letalidad sin elevar el
+techo que fija la dosis.
+
+00:01:46.900 --> 00:01:50.333
+Eso vuelve el argumento refutable mediante
+una sola magnitud.
+
+00:01:50.333 --> 00:01:53.767
+Si la carga medular de la propia quercetina
+llegara a 63 unidades en esta escala,
+
+00:01:53.767 --> 00:01:57.200
+la ventaja frente a la fludarabina en
+monoterapia se desvanecería por completo.
+
+00:01:57.200 --> 00:02:00.400
+Un solo estudio de fase uno, con cincuenta y
+un pacientes en 1996,
+
+00:02:00.400 --> 00:02:03.600
+constituye la única prueba de dosificación en
+humanos para esa cifra.
+
+00:02:03.600 --> 00:02:06.800
+Afianzarla es el experimento más valioso que
+queda pendiente.
+
+00:02:06.800 --> 00:02:09.533
+Pasemos al mecanismo.
+
+00:02:09.533 --> 00:02:12.267
+La fase 0 es un linfocito B maduro sano,
+
+00:02:12.267 --> 00:02:15.000
+representado únicamente con los componentes
+de los que depende el razonamiento.
+
+00:02:15.000 --> 00:02:17.400
+La fase 1 es una célula de LLC en su nicho.
+
+00:02:17.400 --> 00:02:19.800
+Las señales de supervivencia llegan del
+
+00:02:19.800 --> 00:02:22.200
+exterior por varias vías dependientes de
+ligando,
+
+00:02:22.200 --> 00:02:24.600
+y son ellas las que sostienen MCL-1.
+
+00:02:24.600 --> 00:02:26.925
+La fase 2 es la sensibilización.
+
+00:02:26.925 --> 00:02:29.250
+La quercetina rebaja MCL-1,
+
+00:02:29.250 --> 00:02:31.575
+el amortiguador que absorbe las señales de
+muerte propias de la célula.
+
+00:02:31.575 --> 00:02:33.900
+Cada Q naranja señala una diana que bloquea.
+
+00:02:33.900 --> 00:02:38.200
+La fase 3 es la ejecución. La fludarabina
+eleva el reservorio de activador.
+
+00:02:38.200 --> 00:02:42.500
+Con el amortiguador ya rebajado, el activador
+queda libre para actuar sobre los efectores.
+
+00:02:42.500 --> 00:02:46.050
+Esa es la complementariedad que enuncia el
+título.
+
+00:02:46.050 --> 00:02:49.600
+Ninguno de los dos hace el trabajo del otro,
+y ninguno basta por separado.
+
+00:02:49.600 --> 00:02:52.467
+Cada burbuja se colorea según su actividad,
+
+00:02:52.467 --> 00:02:55.333
+desde bloqueada en gris hasta hiperactiva en
+rojo.
+
+00:02:55.333 --> 00:02:58.200
+Las flechas azules activan, las barras rojas
+inhiben.
+
+00:02:58.200 --> 00:03:01.300
+Una flecha continua descansa sobre evidencia
+directa.
+
+00:03:01.300 --> 00:03:04.400
+Una flecha discontinua es una propuesta.
+
+00:03:04.400 --> 00:03:07.500
+Todo lo atenuado no interviene en la fase que
+estás viendo.
+
+00:03:07.500 --> 00:03:10.233
+Pulsa cualquier nodo y se desplegarán sus
+notas:
+
+00:03:10.233 --> 00:03:12.967
+su estado en las cuatro fases,
+
+00:03:12.967 --> 00:03:15.700
+el mecanismo y las fuentes revisadas por
+pares que lo sustentan.
+
+00:03:15.700 --> 00:03:18.433
+Comparar sitúa las fases unas junto a otras.
+
+00:03:18.433 --> 00:03:21.167
+Marca dos, tres o cuatro y después
+superpónlas,
+
+00:03:21.167 --> 00:03:23.900
+alinéalas o colócalas en cuadrícula.
+
+00:03:23.900 --> 00:03:27.450
+Qué cambia lo reduce a una lista:
+
+00:03:27.450 --> 00:03:31.000
+únicamente los nodos cuyo estado difiere
+entre las fases que hayas escogido.
+
+00:03:31.000 --> 00:03:34.333
+Aquí arranca la mitad dedicada a la
+administración.
+
+00:03:34.333 --> 00:03:37.667
+Ambos fármacos viajan en una nanopartícula
+lipídica dirigida a ROR1,
+
+00:03:37.667 --> 00:03:41.000
+un receptor presente en las células de LLC y
+ausente en los linfocitos B normales.
+
+00:03:41.000 --> 00:03:43.967
+La captación depende de cuánto alcanza la
+célula
+
+00:03:43.967 --> 00:03:46.933
+y de cuánto escapa del endosoma una vez
+dentro.
+
+00:03:46.933 --> 00:03:49.900
+Ambas son pérdidas, y ambas son variables de
+diseño.
+
+00:03:49.900 --> 00:03:53.100
+La exposición lo traduce a concentración
+frente al tiempo.
+
+00:03:53.100 --> 00:03:56.300
+En este modelo la encapsulación hace una
+única cosa:
+
+00:03:56.300 --> 00:03:59.500
+sustituye un pico por un depósito de
+liberación lenta.
+
+00:03:59.500 --> 00:04:02.367
+Vías compara la infusión libre, una partícula
+sin dirigir y otra dirigida.
+
+00:04:02.367 --> 00:04:05.233
+Dirigirla multiplica aproximadamente por tres
+la
+
+00:04:05.233 --> 00:04:08.100
+proporción de células que reciben ambos
+fármacos.
+
+00:04:08.100 --> 00:04:12.000
+Esta es la distinción que con más facilidad
+se tergiversa.
+
+00:04:12.000 --> 00:04:15.900
+El índice de combinación pertenece a la
+pareja de fármacos y a sus mecanismos.
+
+00:04:15.900 --> 00:04:19.233
+La administración no lo altera.
+
+00:04:19.233 --> 00:04:22.567
+Lo que la administración altera es cuántas
+células llegan a experimentar la combinación,
+
+00:04:22.567 --> 00:04:25.900
+que es otra magnitud y exige otro remedio.
+
+00:04:25.900 --> 00:04:28.767
+La regla que se desprende:
+
+00:04:28.767 --> 00:04:31.633
+encapsula el fármaco cuyo efecto se acumula
+con la exposición y
+
+00:04:31.633 --> 00:04:34.500
+administra en bolo aquel cuyo efecto sigue la
+ocupación instantánea.
+
+00:04:34.500 --> 00:04:37.000
+Explorar abre el modelo de par en par.
+
+00:04:37.000 --> 00:04:39.500
+Ocho fármacos repartidos en tres clases de
+mecanismo:
+
+00:04:39.500 --> 00:04:42.000
+rebajar MCL-1, ocupar BCL-2 o elevar el
+activador.
+
+00:04:42.000 --> 00:04:46.650
+La quercetina con fludarabina mata 0,276 de
+la población,
+
+00:04:46.650 --> 00:04:51.300
+frente a una carga de 611 sobre el sistema
+hematológico, que es el que limita la dosis.
+
+00:04:51.300 --> 00:04:53.625
+Administra la fludarabina dieciocho horas más
+tarde en
+
+00:04:53.625 --> 00:04:55.950
+lugar de simultáneamente y la fracción
+eliminada baja a 0,
+
+00:04:55.950 --> 00:04:58.275
+261.
+
+00:04:58.275 --> 00:05:00.600
+Espaciar las dosis empeora la pauta, no la
+mejora.
+
+00:05:00.600 --> 00:05:04.633
+El intervalo óptimo es cero, y la causa es un
+desajuste de escalas temporales.
+
+00:05:04.633 --> 00:05:08.667
+El amortiguador cae en unas dos horas,
+mientras el activador sigue llegando,
+
+00:05:08.667 --> 00:05:12.700
+de manera que la secuencia se produce por sí
+sola.
+
+00:05:12.700 --> 00:05:17.150
+Añade venetoclax y la fracción eliminada sube
+a 0,460.
+
+00:05:17.150 --> 00:05:21.600
+También lo hace la carga, de 611 a 2061. Más
+letalidad, pagada con más toxicidad.
+
+00:05:21.600 --> 00:05:23.967
+Cambia ahora la base de toxicidad.
+
+00:05:23.967 --> 00:05:26.333
+Contabilizada por mes de tratamiento en vez
+de por incidencia bruta,
+
+00:05:26.333 --> 00:05:28.700
+esa misma carga marca 545.
+
+00:05:28.700 --> 00:05:32.267
+Y con ello cambia el sistema que limita la
+dosis,
+
+00:05:32.267 --> 00:05:35.833
+que pasa de hematológico a cardíaco y
+pulmonar.
+
+00:05:35.833 --> 00:05:39.400
+La convención no solo desplaza la cifra:
+desplaza qué órgano fija la dosis.
+
+00:05:39.400 --> 00:05:42.525
+Los ensayos que respaldan estos vectores
+duraron entre 0,74 y 38,3 meses,
+
+00:05:42.525 --> 00:05:45.650
+un factor de cincuenta, de modo que las dos
+convenciones discrepan realmente.
+
+00:05:45.650 --> 00:05:48.775
+Los artículos recogen ambas y se apoyan solo
+
+00:05:48.775 --> 00:05:51.900
+en lo que se mantiene con cualquiera de las
+dos.
+
+00:05:51.900 --> 00:05:54.767
+Matemáticas presenta el modelo:
+
+00:05:54.767 --> 00:05:57.633
+dos amortiguadores, un reservorio de
+activador,
+
+00:05:57.633 --> 00:06:00.500
+el activador libre resuelto mediante unión
+competitiva y un riesgo que lo acompaña.
+
+00:06:00.500 --> 00:06:04.300
+Se ajusta un único parámetro, la escala del
+riesgo,
+
+00:06:04.300 --> 00:06:08.100
+fijado para que la fludarabina en monoterapia
+elimine la cuarta parte de las células.
+
+00:06:08.100 --> 00:06:11.900
+Las demás cifras de esta página son
+predicciones, no ajustes.
+
+00:06:11.900 --> 00:06:14.675
+Esta tabla condensa en un solo sitio la
+afirmación de eficiencia.
+
+00:06:14.675 --> 00:06:17.450
+Ordenada por letalidad por unidad de carga
+limitante de la dosis,
+
+00:06:17.450 --> 00:06:20.225
+encabeza la fludarabina con quercetina
+encapsulada,
+
+00:06:20.225 --> 00:06:23.000
+con 0,452 frente a 0,409 de la fludarabina
+sola.
+
+00:06:23.000 --> 00:06:25.675
+Repara en lo que esa ordenación no es.
+
+00:06:25.675 --> 00:06:28.350
+Las fracciones eliminadas de esa misma tabla
+son modestas,
+
+00:06:28.350 --> 00:06:31.025
+y las combinaciones con venetoclax las
+superan en citorreducción.
+
+00:06:31.025 --> 00:06:33.700
+Eficiencia y potencia ordenan de distinta
+manera.
+
+00:06:33.700 --> 00:06:37.600
+Esta página concuerda con la implementación
+de referencia dentro de 5,
+
+00:06:37.600 --> 00:06:41.500
+2 partes por millón de fracción eliminada, a
+lo largo de 161 combinaciones.
+
+00:06:41.500 --> 00:06:44.550
+Cada afirmación de las figuras está
+respaldada por una fuente,
+
+00:06:44.550 --> 00:06:47.600
+y las referencias figuran aquí con sus
+enlaces.
+
+00:06:47.600 --> 00:06:50.800
+Los límites, dichos sin rodeos.
+
+00:06:50.800 --> 00:06:54.000
+Se trata de un modelo cinético calibrado
+frente
+
+00:06:54.000 --> 00:06:57.200
+a curvas de supervivencia de ensayos
+publicados.
+
+00:06:57.200 --> 00:07:00.400
+No es un experimento, y ninguna parte de él
+se ha probado en un animal ni en un paciente.
+
+00:07:00.400 --> 00:07:02.975
+Los parámetros de los fármacos proceden de la
+bibliografía, no de este laboratorio,
+
+00:07:02.975 --> 00:07:05.550
+y la biodisponibilidad de la quercetina es un
+obstáculo
+
+00:07:05.550 --> 00:07:08.125
+que el sistema de administración se propone
+resolver,
+
+00:07:08.125 --> 00:07:10.700
+no que haya demostrado resolver.
+
+00:07:10.700 --> 00:07:13.667
+El modelo,
+
+00:07:13.667 --> 00:07:16.633
+los parámetros y esta página están archivados
+con un identificador de objeto digital.
+
+00:07:16.633 --> 00:07:19.600
+Los dos manuscritos desarrollan el marco por
+completo.

@@ -1,0 +1,17 @@
+# editor and OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp
+
+# never publish working copies of the app: index.html is the only page served
+*.bak
+*.bak[0-9]
+*.bak[0-9][0-9]
+index.html.bak*
+
+# local scratch
+port/
+proto/
+proto2/

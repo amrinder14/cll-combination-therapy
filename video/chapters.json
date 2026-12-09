@@ -1,0 +1,122 @@
+[
+ {
+  "t": 4.0,
+  "mmss": "0:04",
+  "level": 0,
+  "title": "What this is"
+ },
+ {
+  "t": 21.4,
+  "mmss": "0:21",
+  "level": 0,
+  "title": "The problem the work addresses"
+ },
+ {
+  "t": 74.8,
+  "mmss": "1:14",
+  "level": 0,
+  "title": "What is claimed, and what is not"
+ },
+ {
+  "t": 126.8,
+  "mmss": "2:06",
+  "level": 0,
+  "title": "The four phases"
+ },
+ {
+  "t": 135.0,
+  "mmss": "2:14",
+  "level": 1,
+  "title": "Phase 1, the CLL cell in its niche"
+ },
+ {
+  "t": 144.6,
+  "mmss": "2:24",
+  "level": 1,
+  "title": "Phase 2, quercetin priming"
+ },
+ {
+  "t": 153.9,
+  "mmss": "2:33",
+  "level": 1,
+  "title": "Phase 3, fludarabine execution"
+ },
+ {
+  "t": 169.6,
+  "mmss": "2:49",
+  "level": 0,
+  "title": "Reading the figure"
+ },
+ {
+  "t": 195.7,
+  "mmss": "3:15",
+  "level": 0,
+  "title": "Comparing phases"
+ },
+ {
+  "t": 203.9,
+  "mmss": "3:23",
+  "level": 1,
+  "title": "What Changes"
+ },
+ {
+  "t": 211.0,
+  "mmss": "3:30",
+  "level": 0,
+  "title": "Getting the drugs in"
+ },
+ {
+  "t": 221.0,
+  "mmss": "3:40",
+  "level": 1,
+  "title": "Uptake"
+ },
+ {
+  "t": 229.9,
+  "mmss": "3:49",
+  "level": 1,
+  "title": "Exposure"
+ },
+ {
+  "t": 239.5,
+  "mmss": "3:59",
+  "level": 0,
+  "title": "Routes, and why timing is not the lever"
+ },
+ {
+  "t": 274.5,
+  "mmss": "4:34",
+  "level": 0,
+  "title": "Build a combination"
+ },
+ {
+  "t": 312.7,
+  "mmss": "5:12",
+  "level": 1,
+  "title": "Explore, with venetoclax added"
+ },
+ {
+  "t": 321.6,
+  "mmss": "5:21",
+  "level": 1,
+  "title": "Explore, counted per treatment-month"
+ },
+ {
+  "t": 351.9,
+  "mmss": "5:51",
+  "level": 0,
+  "title": "Where the numbers come from"
+ },
+ {
+  "t": 371.9,
+  "mmss": "6:11",
+  "level": 1,
+  "title": "Mathematics, the combinations table"
+ },
+ {
+  "t": 401.5,
+  "mmss": "6:41",
+  "level": 0,
+  "title": "Limits and sources"
+ }
+]

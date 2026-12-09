@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: "Apoptotic Priming in Chronic Lymphocytic Leukemia: an interactive kinetic model of quercetin and fludarabine phosphate"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - given-names: "Amrinder Singh"
+    family-names: "Rai"
+    affiliation: "Department of Industrial and Molecular Pharmaceutics, Purdue University"
+  - given-names: "Stephen"
+    name-particle: ""
+    family-names: "Byrn"
+    affiliation: "Department of Industrial and Molecular Pharmaceutics, Purdue University"
+repository-code: "https://github.com/USERNAME/qfp-cll"
+url: "https://USERNAME.github.io/qfp-cll/"
+abstract: >-
+  A browser-resident two-buffer kinetic model of apoptotic priming in chronic
+  lymphocytic leukemia, covering eight agents across three mechanism classes,
+  delivery route, and a CTCAE-weighted organ-system toxicity index. Companion
+  to two manuscripts in preparation.
+keywords:
+  - chronic lymphocytic leukemia
+  - apoptotic priming
+  - MCL-1
+  - BCL-2
+  - quercetin
+  - fludarabine
+  - lipid nanoparticle
+  - pharmacokinetic-pharmacodynamic model
+license-url: "https://github.com/USERNAME/qfp-cll"
+version: "2026.12.05"
+date-released: "2026-12-05"

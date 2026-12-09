@@ -1,0 +1,32 @@
+{
+ "name": "[Q+FP] for CLL",
+ "short_name": "[Q+FP] for CLL",
+ "id": "./",
+ "description": "Quercetin → fludarabine phosphate for CLL: interactive pathway maps of four phases with literature notes.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0e1318",
+ "theme_color": "#131920",
+ "icons": [
+  {
+   "src": "icons/mono-dark-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/mono-dark-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/mono-dark-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
