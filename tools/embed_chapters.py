@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
 VIDEO = os.path.join(PKG, "video")
 TARGETS = ["media/video-1080.mp4", "media/video-720.mp4", "media/video-480.mp4",
-           "downloads/QFP_for_CLL_Video_Guide.mp4"]
+           "downloads/CLL-Combination-Therapy_Video_Guide.mp4"]
 
 
 def chapters():
@@ -34,9 +34,31 @@ def duration(path):
     return float(out)
 
 
+# Global tags. ffmpeg's -map_metadata replaces the container's metadata
+# wholesale, so these have to be written in the same pass as the chapters or
+# the file comes back with no title at all. The title is what a media player
+# shows in its window and its playlist, and what a video platform offers as the
+# default when the file is uploaded.
+TAGS = {
+    "title": "CLL Combination Therapy: Video Guide",
+    "artist": "Amrinder Singh Rai; Stephen Byrn",
+    # The work's full title is kept here rather than lost: the title tag is
+    # short so that a player's playlist and a platform's upload field read
+    # cleanly, and this carries what the video is actually about.
+    "album": "Apoptotic Priming in Chronic Lymphocytic Leukemia: quercetin and "
+             "fludarabine phosphate",
+    "comment": "Companion to https://amrinder14.github.io/cll-combination-therapy/ . "
+               "Captions in nineteen languages; only the English track is "
+               "author-written, the rest are unreviewed machine translation.",
+}
+
+
 def metadata_file(marks, total, path):
-    """ffmetadata: each chapter runs to the start of the next one."""
-    lines = [";FFMETADATA1"]
+    """ffmetadata: global tags, then each chapter running to the next one's start."""
+    def esc(v):
+        return (v.replace("\\", "\\\\").replace("=", r"\=")
+                 .replace(";", r"\;").replace("#", r"\#").replace("\n", " "))
+    lines = [";FFMETADATA1"] + ["%s=%s" % (k, esc(v)) for k, v in TAGS.items()]
     for i, m in enumerate(marks):
         start = int(round(m["t"] * 1000))
         end = int(round((marks[i + 1]["t"] if i + 1 < len(marks) else total) * 1000))

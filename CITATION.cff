@@ -10,8 +10,8 @@ authors:
     name-particle: ""
     family-names: "Byrn"
     affiliation: "Department of Industrial and Molecular Pharmaceutics, Purdue University"
-repository-code: "https://github.com/USERNAME/qfp-cll"
-url: "https://USERNAME.github.io/qfp-cll/"
+repository-code: "https://github.com/amrinder14/cll-combination-therapy"
+url: "https://amrinder14.github.io/cll-combination-therapy/"
 abstract: >-
   A browser-resident two-buffer kinetic model of apoptotic priming in chronic
   lymphocytic leukemia, covering eight agents across three mechanism classes,
@@ -26,6 +26,6 @@ keywords:
   - fludarabine
   - lipid nanoparticle
   - pharmacokinetic-pharmacodynamic model
-license-url: "https://github.com/USERNAME/qfp-cll"
+license-url: "https://github.com/amrinder14/cll-combination-therapy"
 version: "2026.12.05"
 date-released: "2026-12-05"

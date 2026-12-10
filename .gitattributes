@@ -1,2 +1,30 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Line endings, fixed once so that every clone of this repository holds the
+# same bytes as the archived release.
+#
+# Without this file, Git on Windows stores LF in the repository but writes CRLF
+# into the working copy, so the same commit produces different files on
+# different machines. That is harmless for a web page, but this repository is
+# deposited with a DOI, and a reader who checksums their checkout against the
+# archive should get a match. Normalizing to LF everywhere makes that true.
+#
+# This also silences the GitHub Desktop notice about LF being converted to
+# CRLF: there is nothing left to convert.
+
+* text=auto eol=lf
+
+# Binary formats, marked explicitly. Git already detects all of these correctly
+# by finding a NUL byte near the start of the file, so this changes nothing
+# today. It is here so that a future file which happens not to have one, or a
+# tool that is less careful than Git, cannot quietly rewrite a video or an icon.
+*.png   binary
+*.ico   binary
+*.mp4   binary
+*.pdf   binary
+*.woff  binary
+*.woff2 binary
+
+# Subtitle files are text and must keep LF: a WebVTT file with CRLF line
+# endings is still valid, but some players are fussier than the specification,
+# and the covered rule above already handles them. Listed for the record.
+*.vtt   text eol=lf
+*.srt   text eol=lf

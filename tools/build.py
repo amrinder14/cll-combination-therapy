@@ -148,7 +148,7 @@ for w, h, crf, name in ((1920, 1080, 25, "video-1080.mp4"),
 
 # the downloadable copy carries the English captions as a soft track, so a file
 # saved out of the player is not a silent video with no way to read it
-dl = os.path.join(OUT, "downloads", "QFP_for_CLL_Video_Guide.mp4")
+dl = os.path.join(OUT, "downloads", "CLL-Combination-Therapy_Video_Guide.mp4")
 subprocess.run(["ffmpeg", "-y", "-v", "error",
                 "-i", os.path.join(OUT, "media", "video-1080.mp4"),
                 "-i", os.path.join(OUT, "subtitles", "en.srt"),

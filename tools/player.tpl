@@ -63,7 +63,7 @@ a{color:var(--accent)}
  </div></div>
 
  <div class="panel"><h2>Download</h2>
-  <div class="dl"><a href="downloads/QFP_for_CLL_Video_Guide.mp4" download>MP4, 1080p, {{SIZE}}</a></div>
+  <div class="dl"><a href="downloads/CLL-Combination-Therapy_Video_Guide.mp4" download>MP4, 1080p, {{SIZE}}</a></div>
   <p class="note">The downloadable file carries the English captions as an embedded track, so it
    remains readable away from this page.</p>
  </div>

@@ -4,15 +4,20 @@ An interactive kinetic model of quercetin and fludarabine phosphate in CLL,
 delivered in anti-ROR1-targeted lipid nanoparticles. The page runs the model in
 the browser rather than looking up stored results.
 
-**Live:** https://USERNAME.github.io/qfp-cll/ (switched on when the article is published; see `PUBLISHING.md`)
+**Live:** https://amrinder14.github.io/cll-combination-therapy/
 
-> Replace `USERNAME` above with your GitHub username. The same placeholder is in
-> `CITATION.cff`, in the appendix of the review article and in the code
-> availability section of the companion manuscript. Nothing else needs changing.
+> The same address appears in `CITATION.cff`, in Appendix A of the review
+> article and in the code availability section of the companion manuscript. If
+> the repository is ever renamed, all four have to change together, and
+> `set_app_url.py` beside the manuscript sources does that in one step.
+>
+> The two manuscripts still say the page will be available on publication,
+> which remains true at submission and does not have to be revised now that
+> the site is up.
 >
 > Note that a private repository does not make a Pages site private: GitHub
-> serves Pages publicly even from private repositories. `PUBLISHING.md` explains
-> what follows from that.
+> serves Pages publicly even from private repositories. `PUBLISHING.md`
+> explains what follows from that.
 
 ## What this is
 

@@ -1233,7 +1233,10 @@ body.shortfit .p2stage{max-height:var(--figcap,none);overflow:auto}
 //  Runs first, before anything reads the stored settings.
 // ================================================================
 const APP_NAME = "[Q+FP] for CLL";
-const SET_FORMAT = "qfp-cll-settings";
+const SET_FORMAT = "cll-combination-therapy-settings";
+// Share links written before the repository was renamed carry the old tag.
+// Accepting both costs one array and means no saved link ever stops working.
+const SET_FORMATS = [SET_FORMAT, "qfp-cll-settings"];
 // keys that are not part of a person's settings (bookkeeping)
 const SET_SKIP = new Set(["cll-tip","cll-userdef","cll-sitedef","cll-siteurl","cll-applied"]);
 const SETS = {
@@ -1255,7 +1258,7 @@ const SETS = {
       const m=str.match(/[#&?](?:s|settings)=([A-Za-z0-9_\-]+)/); if(m) str=m[1];
       str=str.replace(/-/g,"+").replace(/_/g,"/"); while(str.length%4) str+="=";
       const bin=atob(str), b=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) b[i]=bin.charCodeAt(i);
-      const o=JSON.parse(new TextDecoder().decode(b)); if(o && o.f===SET_FORMAT && o.s) return {format:SET_FORMAT,version:1,settings:o.s}; }catch(e){} return null; },
+      const o=JSON.parse(new TextDecoder().decode(b)); if(o && SET_FORMATS.indexOf(o.f)>=0 && o.s) return {format:SET_FORMAT,version:1,settings:o.s}; }catch(e){} return null; },
   // the site owner's settings: settings.json next to the app (GitHub Pages), else settings built into this copy
   siteDefault(){ const s=SETS.get("cll-sitedef"); if(s){ try{ const o=JSON.parse(s); if(SETS.valid(o)) return o; }catch(e){} }
     return (typeof EMBED_SETTINGS!=="undefined" && SETS.valid(EMBED_SETTINGS)) ? EMBED_SETTINGS : null; },

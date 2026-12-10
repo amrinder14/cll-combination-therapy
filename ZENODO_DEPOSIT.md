@@ -62,7 +62,7 @@ works as a sign-in.
 
 **New upload**, then drag in two files from the package:
 
-- `qfp-cll-github-package.zip`, the whole thing
+- `cll-combination-therapy-github-package.zip`, the whole thing
 - `Supplementary_File_S1_interactive_model.html`, the app on its own
 
 Both, not one. The zip is the archival record; the loose HTML means a reader can
@@ -108,7 +108,7 @@ The appendix of the review article and the code availability section of the
 companion manuscript currently carry the GitHub URL. Add the reserved DOI
 beside it, so each reads along the lines of:
 
-> ...will be made public at https://USERNAME.github.io/qfp-cll/ and archived at
+> ...will be made public at https://amrinder14.github.io/cll-combination-therapy/ and archived at
 > https://doi.org/10.5281/zenodo.XXXXXXX.
 
 ## 7. Giving reviewers access

@@ -33,7 +33,7 @@ engines can reach it. The steps below therefore leave Pages off until the end.
 ## 1. Put the folder where you want it
 
 Unzip the package and move the folder somewhere permanent, for example
-`C:\Users\<you>\Documents\GitHub\qfp-cll`. Avoid OneDrive-synced folders: the
+`C:\Users\<you>\Documents\GitHub\cll-combination-therapy`. Avoid OneDrive-synced folders: the
 sync client and Git watch the same files and occasionally fight.
 
 If Windows flagged the unzipped files, clear it once: right click the folder,
@@ -50,29 +50,39 @@ Download it from desktop.github.com, install, and sign in under
 will say it is not a Git repository and offer **create a repository** here.
 Click that. On the form:
 
-- **Name:** `qfp-cll` (if you change it, remember it for step 4)
+- **Name:** `cll-combination-therapy` (if you change it, remember it for step 4)
 - **Git ignore:** None. The package already contains a `.gitignore`.
 - **License:** None for now. Step 5 covers this.
 
 Click **Create repository**.
 
-## 4. Fill in your username
+## 4. The address is already filled in
 
-The package ships with `USERNAME` as a placeholder in two files, because the
-URL cannot be known until you have an account name. Replace it with your GitHub
-username in:
+This package is built for `amrinder14/cll-combination-therapy`, so the address
 
-| file | what to change |
-|---|---|
-| `README.md` | the **Live:** line near the top, and the note under it |
-| `CITATION.cff` | `repository-code:`, `url:` and `license-url:` |
+    https://amrinder14.github.io/cll-combination-therapy/
 
-The same placeholder appears in the appendix of the review manuscript and in the
-code availability section of the companion manuscript. Change it there too, so
-the printed URL matches. If you named the repository something other than
-`qfp-cll`, change that part as well.
+is already written into `README.md`, into `CITATION.cff` (`repository-code:`,
+`url:` and `license-url:`), into Appendix A of the review manuscript and into
+the code availability section of the companion manuscript. There is nothing to
+edit here.
 
-Notepad is fine for the two files here. Save them before the next step.
+If the repository is ever renamed or moved to another account, those four have
+to change together, or a reader who follows the citation lands somewhere the
+article does not point. `set_app_url.py`, beside the manuscript sources, takes
+the new username and repository name and rewrites all of them in one step:
+
+    python3 set_app_url.py <username> <repository-name>
+
+It rewrites web addresses only. The service worker's cache key, the settings
+format tag and the downloadable video were renamed to match at the same time;
+the settings reader still accepts the old tag, so a share link made before the
+rename keeps working.
+
+One thing is deliberately left: the `QFP_CLL_` prefix on exported figures, as
+in `QFP_CLL_Phase2.svg`. That is a label on content rather than an address, and
+it tells someone who drops the file into a slide what the figure is, which the
+repository name would not.
 
 ## 5. Choose a license
 
@@ -133,7 +143,7 @@ In GitHub Desktop, **Repository → View on GitHub**. Then:
 4. Set **Branch** to `main` and the folder to `/ (root)`, then **Save**
 
 Wait a minute or two and reload. It will show
-`Your site is live at https://<your-username>.github.io/qfp-cll/`.
+`Your site is live at https://<your-username>.github.io/cll-combination-therapy/`.
 
 Open the link. A 404 at first is normal; give it another two or three minutes,
 because the first build is the slow one. Check that the URL matches the one
