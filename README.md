@@ -15,6 +15,24 @@ the browser rather than looking up stored results.
 > which remains true at submission and does not have to be revised now that
 > the site is up.
 >
+## What it takes to run
+
+**The application** is one HTML file with the model inside it. Any browser
+released in the last several years opens it, from a double-click, with no
+installation and no network connection. It recomputes on each change in a few
+milliseconds. Installing it as an app needs iOS or iPadOS 16.4 or later, or
+macOS Sonoma 14 or later for Safari; `Instruction_Manual.pdf` has the steps for
+every platform.
+
+**The analysis code** in `analysis/` needs Python 3.9 or newer with SciPy,
+NumPy and pdfplumber, plus Matplotlib for the figure scripts. It was developed
+on Python 3.13.18 with SciPy 1.18.1, NumPy 2.5.3, pdfplumber 0.11.10 and
+Matplotlib 3.11.2. Hardware is not a constraint: the heaviest script holds under
+100 MB and the whole directory runs in about twelve minutes on two cores at
+2.1 GHz. No GPU, nothing parallel. `analysis/README.md` says what each script
+produces and how long it takes, and explains where to put your own copies of the
+trial reports, which are under publisher copyright and are not included here.
+
 > Note that a private repository does not make a Pages site private: GitHub
 > serves Pages publicly even from private repositories. `PUBLISHING.md`
 > explains what follows from that.

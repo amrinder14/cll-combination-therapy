@@ -72,6 +72,34 @@ part("Installing and opening",
      "to compile and no account to create. This part covers opening it, installing "
      "it as an app on each kind of device, and what to do when something does not work.")
 
+sec("What it takes to run", [
+ ("p", "The application asks very little. It is a single HTML file with the model "
+       "inside it, so any browser released in the last several years opens it from a "
+       "double-click, with no installation and no network connection. It recomputes on "
+       "each change in a few milliseconds. There is no minimum memory or processor "
+       "worth quoting: if the machine runs a current browser, it runs this."),
+ ("p", "Installing it as an app is the only place a version matters. On iPhone and "
+       "iPad that needs iOS or iPadOS 16.4 or later; on a Mac, Safari needs macOS "
+       "Sonoma 14 or later. Part 1 gives the steps for every platform."),
+ ("h", "If you want to run the analysis code"),
+ ("p", "The `analysis/` folder holds the scripts that produced every number in the "
+       "companion manuscript. Running them needs Python 3.9 or newer with SciPy, NumPy "
+       "and pdfplumber installed, and Matplotlib as well for the figure scripts. The "
+       "reported results were produced on Python 3.13.18 with SciPy 1.18.1, NumPy "
+       "2.5.3, pdfplumber 0.11.10 and Matplotlib 3.11.2."),
+ ("p", "Hardware is not a constraint. The heaviest script holds under 100 megabytes of "
+       "memory, and the whole folder runs end to end in about twelve minutes on two "
+       "cores at 2.1 GHz, which is slower than most laptops. Nothing needs a graphics "
+       "processor and nothing runs in parallel, so a faster machine simply finishes "
+       "sooner. `analysis/README.md` lists what each script produces and how long it "
+       "takes."),
+ ("note", "The analysis reads published trial reports, which are under publisher "
+          "copyright and are not included. You supply your own copies and point the "
+          "code at them with one environment variable; `analysis/README.md` says how, "
+          "and names the article each file corresponds to. Everything except the "
+          "survival-curve scripts runs without them."),
+])
+
 sec("What is in the package", [
  ("p", "Everything the application needs sits in one folder. These are the parts you "
        "will touch; the rest are supporting files the page loads for itself."),
