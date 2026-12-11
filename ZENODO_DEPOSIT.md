@@ -1,181 +1,151 @@
-# Depositing this on Zenodo, and getting a DOI you can print
+# Depositing this on Zenodo, and getting the DOI the manuscripts print
 
-Companion to `PUBLISHING.md`, which covers GitHub. The two do different jobs:
-GitHub Pages carries the living copy that is always current, Zenodo carries a
-frozen, citable copy with a DOI. You want both, and they do not conflict.
+Companion to `PUBLISHING.md`, which covers GitHub. The two do different jobs
+and you want both:
 
-Zenodo is free. No fee for depositing, for the DOI, or for the storage you need
-here; your package is 36 MB against a 50 GB allowance per record.
+| | GitHub Pages | Zenodo |
+|---|---|---|
+| What it is | the running application | a frozen zip of this repository at one release |
+| Changes | on every push | never, by design |
+| Survives a rename or a closed account | no | yes |
+| Citable in a reference list | not reliably | yes, by DOI |
+| Installs on a phone | yes | no, it downloads as a file |
+| Your `settings.json` reaches the reader | yes | no, a download is a local copy |
 
----
-
-## The sequencing problem, and the route that avoids it
-
-A DOI has to appear in the manuscript before the article exists, but you do not
-want the files public until it does. Zenodo's documentation says plainly: "The
-DOI will only be registered once the record is published." So a DOI reserved on
-a draft is printable but will not resolve until you publish the record.
-
-There are two ways through, and the second is cleaner.
-
-**Publish now with files restricted.** The DOI resolves immediately, and the
-landing page says the files are restricted. The cost is that "Metadata for all
-records in Zenodo are always publicly accessible", so your title, authors and
-abstract become discoverable straight away. There is also a wrinkle the
-documentation does not settle: it is clear that metadata stays editable after
-publication, and clear that files "can only be edited... by contacting
-support", but it does not say unambiguously whether flipping restricted files
-to public is something you can do yourself. I would not build a plan on it.
-
-**Keep it as a draft until acceptance.** Recommended. Nothing is public at all,
-which matches what you want. You can still reserve the DOI and print it. You
-can still give reviewers access, through a secret link. On acceptance you set
-the files public and press Publish once, so the restricted-to-open question
-never arises. By the time a reader meets the DOI in the published article, it
-resolves.
-
-The steps below follow the second route.
-
-### Holding a draft
-
-Zenodo's documentation states no expiry for unpublished drafts and no cleanup of
-inactive ones. It does not promise they last forever either, so over a long wait
-it would be worth asking support. Over a few weeks it is a non-issue.
-
-Two things are worth doing regardless. Keep the reserved DOI written down
-somewhere outside Zenodo, and never press Delete on the draft: the docs are
-explicit that "If you delete the draft upload, the reserved DOI is lost." The
-GitHub repository, not the draft, is your backup.
-
-If you want to see the sharing flow before committing, sandbox.zenodo.org is a
-full copy of the service for testing. Nothing there is real, including its DOIs.
+Zenodo is free: no fee for depositing, for the DOI, or for the storage. This
+package is about 36 MB against a 50 GB allowance per record.
 
 ---
 
-## 1. Make an account
+## This file used to say something different
 
-Go to zenodo.org and sign up. Sign in with your ORCID if you have one: it binds
-the deposit to your researcher identity and saves typing later. GitHub also
-works as a sign-in.
+An earlier version recommended holding the deposit as an unpublished draft
+until the article was accepted, because publishing a record makes its metadata
+public straight away.
 
-## 2. Start the upload and attach the files
+**That reasoning no longer applies.** The repository is already public on
+GitHub, so the software, the author names and the title are discoverable
+already. Depositing adds essentially nothing to that exposure, and waiting
+costs you the thing a deposit is for: a fixed point the manuscripts can be
+checked against. The manuscripts themselves are not in this repository and
+never should be, so no unpublished writing is exposed either way.
 
-**New upload**, then drag in two files from the package:
-
-- `cll-combination-therapy-github-package.zip`, the whole thing
-- `Supplementary_File_S1_interactive_model.html`, the app on its own
-
-Both, not one. The zip is the archival record; the loose HTML means a reader can
-open the application in one click without downloading 36 MB and unzipping it.
-
-Click **Save draft** before anything else. Sharing and some other controls stay
-disabled until the draft exists.
-
-## 3. Reserve the DOI
-
-In the DOI section, answer **No** to "Do you already have a DOI for this
-upload?", then click **Get a DOI now!**. Zenodo shows the reserved DOI.
-
-Copy it somewhere safe immediately. The documentation warns: "If you delete the
-draft upload, the reserved DOI is lost." Do not delete the draft.
-
-## 4. Fill in the metadata
-
-- **Resource type:** Software. Not Dataset, not Publication. It changes how the
-  record is indexed and cited.
-- **Title:** Apoptotic Priming in Chronic Lymphocytic Leukemia: an interactive
-  kinetic model of quercetin and fludarabine phosphate
-- **Creators:** Amrinder Singh Rai and Stephen R. Byrn, each with ORCID and the
-  Purdue affiliation. `CITATION.cff` in the package has the exact forms.
-- **Description:** the first two paragraphs of `README.md` serve well.
-- **License:** whatever you chose for GitHub. Keep them the same.
-- **Keywords:** chronic lymphocytic leukemia, apoptotic priming, MCL-1, BCL-2,
-  quercetin, fludarabine, lipid nanoparticle, pharmacokinetic-pharmacodynamic
-  model.
-- **Related works:** add the GitHub repository URL as "is supplement to", and
-  once the article has its own DOI, add that too. This is what links the archive
-  to the paper in the indexes.
-
-## 5. Set the files restricted and leave it as a draft
-
-Under visibility choose **Restricted** for the files. Then **Save draft**.
-
-**Do not press Publish.** That is the whole point of this route.
-
-## 6. Put the DOI in the manuscripts
-
-The appendix of the review article and the code availability section of the
-companion manuscript currently carry the GitHub URL. Add the reserved DOI
-beside it, so each reads along the lines of:
-
-> ...will be made public at https://amrinder14.github.io/cll-combination-therapy/ and archived at
-> https://doi.org/10.5281/zenodo.XXXXXXX.
-
-## 7. Giving reviewers access
-
-Two documented ways, and the first needs nothing of them.
-
-**Secret link.** Click the blue **Share** button, open the **Links** tab, choose
-the **Can preview draft** permission, optionally set an expiry date, click
-**Create a new link**, then **Copy link**. Anyone with that link can see the
-draft. Put it in the cover letter.
-
-**Named people.** If a reviewer has a Zenodo account, **Share → Add people**
-searches by name, username or email. Note that "only users who have public
-profile visibility can be found and added", so the link is usually simpler.
-
-Attaching `Supplementary_File_S1_interactive_model.html` to the submission as
-well is still worth doing. It is the lowest-friction thing a reviewer can do:
-double-click, no download, no account, no network.
-
-## 8. On acceptance
-
-1. Open the draft, set the files to **Public**.
-2. Press **Publish**. The DOI registers and now resolves.
-3. Make the GitHub repository public and switch Pages on, per `PUBLISHING.md`.
-4. Check that the DOI in the proofs matches the one that registered.
-
-At this first publication Zenodo quietly registers a second DOI: "a DOI
-representing all of the versions of your record", the concept DOI, which
-"resolves to the landing page of the latest version of your record". You will
-see both on the landing page.
+Deposit now.
 
 ---
 
-## Updating it afterwards
+## Before you start
 
-A published record is frozen on purpose. Metadata stays editable, but for files
-there is only a narrow correction window: edits can be started within 30 days
-and "The draft must be published within 45 days of the original publishing of
-the record. Publishing the draft will not change the DOI."
+Finish whatever changes are in flight and push them. A DOI minted for a
+version that changes an hour later is worse than no DOI, because it invites a
+reader to check the paper against code that has already moved.
 
-Past that, an update means **New version**, which creates "a completely new
-record with separate metadata, files and persistent identifier". Your old DOI
-keeps pointing at the old snapshot, which is what a citation is for, and the
-concept DOI follows the newest.
+---
 
-Which DOI to print is a real choice. Zenodo recommends the version-specific one:
-"You should normally always use the DOI for the specific version of your record
-in citations... to ensure that other researchers can access the exact research
-artefact you used." The concept DOI is for "when it is desirable to cite an
-evolving research artifact, without being specific about the version." Since the
-reserved DOI you print in step 6 is a version DOI, and since the landing page of
-any version links to the others, the simple route is to print the reserved one
-and let readers navigate.
+## The steps
 
-## When the video is ready
+### 1. Accounts, once
 
-The video guide is already in `video/` in the package, so the zip you deposit
-contains it. If you regenerate it later with subtitles and audio tracks, that is
-a **New version** of the Zenodo record: upload the new zip, publish, and the
-concept DOI starts resolving there. 68 MB of video is comfortably inside the
-50 GB per-record allowance.
+1. Sign in at https://zenodo.org, choosing **Sign in with GitHub** if you want
+   the two linked from the start.
+2. Go to your Zenodo account settings and open the **GitHub** page.
+3. Press **Connect** to authorise Zenodo to see your repositories.
+4. Find `cll-combination-therapy` in the list and **turn its switch on**.
 
-## Once the repository is public
+Nothing is archived yet. The switch only tells Zenodo to watch for releases.
 
-Zenodo can then archive each GitHub release automatically. GitHub's own
-documentation is explicit that this needs a public repository: "Zenodo can only
-access public repositories, so make sure the repository you want to archive is
-public." After that, "Zenodo archives your repository and issues a new DOI each
-time you create a new GitHub release." Until then, uploading the zip by hand, as
-above, is the way.
+> The sequence above follows Zenodo's documented GitHub integration, described
+> as: connect the GitHub account, then "flip the switch on the repository you
+> would like to preserve." The wording of that guidance dates from 2015, so the
+> buttons may be named slightly differently now. The shape of it is unchanged.
+
+### 2. Cut a release on GitHub
+
+Releases are made on github.com in a browser, **not** in GitHub Desktop.
+
+1. Open the repository on github.com.
+2. On the right-hand side, click **Releases**, then **Draft a new release**.
+3. **Choose a tag** and type `v1.0.0`, then "Create new tag on publish".
+4. Release title: `v1.0.0`.
+5. Description: a line or two on what this version is. For the first one,
+   something like: *Version accompanying the two manuscripts: interactive
+   model, reference implementation, analysis scripts, instruction manual and
+   video guide.*
+6. Press **Publish release**.
+
+### 3. Collect the DOI
+
+Within a minute or two, Zenodo picks the release up and archives it.
+
+1. Go back to the **GitHub** page in your Zenodo account.
+2. The repository now shows a DOI badge. Open the record.
+
+You will find **two** DOIs, and the difference matters:
+
+- a **version DOI**, which points at `v1.0.0` and will never point at anything
+  else;
+- a **concept DOI**, which Zenodo describes as "a DOI representing all of the
+  versions of your record".
+
+**Put the version DOI in the manuscripts.** A reader checking a number needs
+the code that produced it, not whatever is newest.
+
+### 4. Check the record
+
+- Does the title read sensibly, or has it defaulted to the repository name?
+- Are you listed as an author, with your ORCID if you have one?
+- Is the licence right?
+- Does the zip contain what you expect? It holds only committed files, so the
+  manual screenshots and `__pycache__` that `.gitignore` excludes will not be
+  there. That is correct.
+
+Metadata can be edited after publishing. Files cannot: Zenodo states that once
+a record is published, "Files and the persistent identifier CANNOT be
+modified." Get the files right before you press publish, not after.
+
+### 5. Put the DOI in the manuscripts
+
+Both manuscripts carry the placeholder `10.5281/zenodo.XXXXXXX` in three
+places:
+
+- Paper 1, Appendix A
+- Paper 1, Code availability
+- Paper 2, Code availability
+
+Replace all three with the version DOI and rebuild.
+
+---
+
+## Updating before submission
+
+You can, and you should expect to. This is what Zenodo versioning is for.
+
+Make the changes, push them, then cut a new release on github.com, `v1.1.0`.
+Zenodo archives it as a **new version of the same record**: a new version DOI,
+grouped under the same concept DOI, with `v1.0.0` still present and still
+resolving.
+
+Then swap the version DOI in the manuscripts and rebuild before you submit.
+
+Two things follow from this that are worth being clear about. The earlier
+version stays published, because a deposit cannot be withdrawn to tidy up;
+that is the point of an archive, not a defect. And nothing is lost by
+depositing early, since the only cost of a superseded version is that it sits
+in the record looking older than the current one.
+
+---
+
+## What not to do
+
+**Do not put the manuscripts in this repository**, and so not in the deposit.
+Some journals treat prior public distribution as a reason to refuse a
+submission. The deposit is the software and the analysis, which is a research
+output in its own right and is not the article.
+
+**Do not point a reader at the DOI as the way to use the application.** The
+deposit is a zip. On a phone it downloads an archive and does nothing useful.
+The manuscripts now say this explicitly: the Pages address is where the tool
+runs, the DOI is what the results are checked against.
+
+**Do not cite the concept DOI for reproducibility.** It represents the set of
+versions, not the one you used.

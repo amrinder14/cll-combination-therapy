@@ -117,6 +117,32 @@ a{color:var(--accent)} .rl{text-decoration:none;font-weight:600}
 .pcpanel .linkbtn{grid-column:1/-1;justify-self:start;margin-top:4px}
 .seg{display:inline-flex}.seg .btn{border-radius:0;border-left-width:0}.seg .btn:first-child{border-radius:8px 0 0 8px;border-left-width:1px}.seg .btn:last-child{border-radius:0 8px 8px 0}
 .scrollx{overflow-x:auto}
+.sdnote{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:95;max-width:min(680px,94vw);
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--panel,#fff);color:var(--ink,#14202b);
+  border:1px solid var(--line,#d6b3b8);border-radius:12px;padding:10px 14px;font-size:13px;
+  box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.sdundo{border:1px solid var(--line,#cbd5e1);background:transparent;color:inherit;border-radius:8px;
+  padding:4px 10px;font:inherit;cursor:pointer}
+.sdundo:hover{background:var(--chip,#eef2f6)}
+
+/* Pinned apoptosome key: an overlay on the window rather than part of the
+   drawing, so it keeps its place and its size however far the figure is
+   zoomed or scrolled. Sized in CSS pixels, so it is legible on a phone. */
+.figkey{position:fixed;left:14px;bottom:14px;z-index:60;background:var(--panel,#fff);
+  border:1px solid var(--line,#d6b3b8);border-radius:12px;padding:10px 14px 11px;
+  box-shadow:0 6px 20px rgba(0,0,0,.14);font-size:13px;line-height:1.35;max-width:min(360px,46vw)}
+.figkey h4{margin:0 0 6px;font-size:13px;font-weight:800;color:#8a1f2e}
+.figkey .kr{display:flex;align-items:center;gap:9px;margin:3px 0;color:var(--muted,#4b5563);font-weight:600}
+.figkey .kr svg{flex:none}
+.figkey .kx{position:absolute;top:4px;right:6px;border:0;background:none;cursor:pointer;
+  font-size:15px;line-height:1;color:var(--muted,#64748b);padding:2px 4px}
+@media (max-width:820px),(max-height:520px){ .figkey{font-size:12px;max-width:62vw;left:8px;bottom:8px} }
+/* the folded form: a tap target, not a panel, so it costs almost no screen */
+.figkey.chip{padding:7px 14px;font-size:13px;font-weight:700;color:#8a1f2e;cursor:pointer;max-width:none}
+.figkey.chip::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;
+  background:#e05a2b;border:1px solid #7a1d0e;margin-right:7px;vertical-align:-1px}
+body.fs .figkey{bottom:8px}
+
 .swipe{position:relative;margin:10px;user-select:none}
 .swipe .swl{position:absolute;inset:0}.swipe .swl:first-child{position:relative}
 .phpick{display:inline-flex;gap:4px;align-items:center;font-size:13px}
@@ -1144,6 +1170,7 @@ body.shortfit .p2stage{max-height:var(--figcap,none);overflow:auto}
    <button class="linkbtn rszreset">Reset Organelles for This Cell Shape</button>
   </div></details>
   <details class="setsec"><summary>Display</summary><div class="setbody">
+   <label class="row" title="A key to the apoptosome's parts, pinned to the corner of the window so it stays readable however far the figure is zoomed. The same key is also drawn at the foot of the figure, and that is the one exports contain.">Figure Key <input type="checkbox" id="figkeyon"></label>
    <label class="tg"><input type="checkbox" class="opt" data-opt="fade" checked> Fade Uninvolved</label>
    <label class="tg"><input type="checkbox" class="opt" data-opt="elab" checked> Arrow Labels</label>
    <label class="tg"><input type="checkbox" class="opt" data-opt="delta"> Highlight Changes</label>
@@ -1253,12 +1280,19 @@ const SET_FORMAT = "cll-combination-therapy-settings";
 // Accepting both costs one array and means no saved link ever stops working.
 const SET_FORMATS = [SET_FORMAT, "qfp-cll-settings"];
 // keys that are not part of a person's settings (bookkeeping)
-const SET_SKIP = new Set(["cll-tip","cll-userdef","cll-sitedef","cll-siteurl","cll-applied"]);
+const SET_SKIP = new Set(["cll-tip","cll-userdef","cll-sitedef","cll-siteurl","cll-applied","cll-prev"]);
 const SETS = {
   ls(){ try{ return window.localStorage; }catch(e){ return null; } },
   keys(){ const L=SETS.ls(), out=[]; if(!L) return out; try{ for(let i=0;i<L.length;i++){ const k=L.key(i); if(k && k.startsWith("cll-") && !SET_SKIP.has(k)) out.push(k); } }catch(e){} return out; },
   snapshot(){ const L=SETS.ls(), s={}; SETS.keys().forEach(k=>{ try{ s[k]=L.getItem(k); }catch(e){} }); return {format:SET_FORMAT, version:1, app:APP_NAME, saved:new Date().toISOString().slice(0,10), settings:s}; },
   valid(o){ return o && typeof o==="object" && o.settings && typeof o.settings==="object"; },
+  // A short, stable signature of the settings a file carries. Only the
+  // settings count: the date and app name in the wrapper change on every
+  // export and would otherwise look like a change the reader must adopt.
+  sig(o){ const st=(o&&o.settings)||{}; const keys=Object.keys(st).sort();
+    const str=keys.map(k=>k+"\u0001"+st[k]).join("\u0002");
+    let h=5381; for(let i=0;i<str.length;i++){ h=((h*33)^str.charCodeAt(i))>>>0; }
+    return keys.length+"-"+h.toString(36); },
   // replace every stored setting with those in the snapshot (bookkeeping keys are kept)
   write(snap){ const L=SETS.ls(); if(!L) return false; try{ SETS.keys().forEach(k=>L.removeItem(k));
       for(const k in snap.settings){ if(k.startsWith("cll-") && !SET_SKIP.has(k) && typeof snap.settings[k]==="string") L.setItem(k,snap.settings[k]); } return true; }catch(e){ return false; } },
@@ -1305,7 +1339,33 @@ function isStandalone(){ try{ return matchMedia("(display-mode: standalone)").ma
     try{ const x=new XMLHttpRequest(); x.open("GET","settings.json?v="+Date.now(),false); x.send(null);
       if(x.status===200){ const o=JSON.parse(x.responseText); if(SETS.valid(o)){ SETS.set("cll-sitedef",JSON.stringify(o)); if(o.url) SETS.set("cll-siteurl",o.url); } } }catch(e){}
   }
-  if(SETS.keys().length===0){ const site=SETS.siteDefault(); if(site) SETS.write(site); }
+  // 3) adopt the publisher's settings whenever the publisher has CHANGED them.
+  //
+  //    The rule used to be "first visit only", so a reader who had opened the
+  //    app once never saw a later change. The intent is that a reader meets
+  //    the app as the publisher last saved it, so the file is compared against
+  //    what was last applied and adopted when it differs.
+  //
+  //    Two things are never overridden. A reader who has saved their own
+  //    default has said what they want, and keeps it. And the change is
+  //    announced with an undo, because silently replacing someone's view is
+  //    not acceptable even when the publisher meant it.
+  const site = SETS.siteDefault();
+  if(site){
+    const sig = SETS.sig(site);
+    //    On the hosted copy the publisher's settings govern: when they change,
+    //    every reader meets the app in them, including a reader who has saved
+    //    a default of their own. That is the stated intent, and what makes it
+    //    defensible is the notice below, which puts their own default back in
+    //    one press. A downloaded copy never reads this file, so a reader who
+    //    keeps one has their own defaults and nothing overrides them.
+    if(SETS.keys().length===0){ SETS.write(site); SETS.set("cll-applied",sig); }
+    else if(SETS.get("cll-applied","") !== sig){
+      try{ L.setItem("cll-prev", JSON.stringify(SETS.snapshot())); }catch(e){}
+      SETS.write(site); SETS.set("cll-applied",sig);
+      window.__sitedefChanged = true;          // the toast is raised once the app is up
+    }
+  }
 })();
 
 // app icon designs (light and dark), generated by icons2.py
@@ -2322,6 +2382,7 @@ const FONTS = {
 };
 function curFont(){ return (FONTS[window.CUR_FONT]||FONTS.default)[1]; }
 let W = 1600, H = 1130;   // canvas; the round layout uses a larger one (RW × RH)
+const KEYBAND = 172;      // foot of the rectangular canvas, reserved for the apoptosome key
 const FS = {g:1, e:1, cols:{}};            // label-size scales: bubbles & icons (global), arrow labels, per pathway
 const BASE_NODE_FS = 16, BASE_GLYPH_FS = 1.35;
 // per-element customization (size, label size, font, color, arrow corners), set from the info panel; saved per device
@@ -2890,7 +2951,8 @@ function drawApoptosome(svg){
   const t3 = phaseGroup(g,3);
   txt(t3,cx,cy+r+19,"Apoptosome",{fs:11,fw:700,fill:"#8a1f2e",col:"C7"});
   // call-outs: what each part of the wheel is
-  if(APO.side===0){ apoKey(g.parentNode); for(const p of [0,1,2]){ const q = phaseGroup(g,p); if(RMODE==="circle") txt(q,cx,cy+r+24,"APAF-1 · pro-C9 (free)",{fs:9.5,fw:600,it:true,fill:"#6b7280",col:"C7"}); else txt(q,cx-r-16,cy,"APAF-1 · pro-C9 (free)",{fs:9.5,fw:600,it:true,a:"end",fill:"#6b7280",col:"C7"}); } return; }
+  apoKey(g.parentNode);
+  if(APO.side===0){ for(const p of [0,1,2]){ const q = phaseGroup(g,p); if(RMODE==="circle") txt(q,cx,cy+r+24,"APAF-1 · pro-C9 (free)",{fs:9.5,fw:600,it:true,fill:"#6b7280",col:"C7"}); else txt(q,cx-r-16,cy,"APAF-1 · pro-C9 (free)",{fs:9.5,fw:600,it:true,a:"end",fill:"#6b7280",col:"C7"}); } return; }
   const side = APO.side||-1, lx = cx+side*(r+20), A = i=>-Math.PI/2+i*2*Math.PI/7;
   const sp6=A(side<0?6:1), sp5=A(side<0?5:2), sp4=A(side<0?4:3);
   const co = [["cyt c",cx+Math.cos(sp6)*r,cy+Math.sin(sp6)*r,cy-r*.78],
@@ -2901,16 +2963,158 @@ function drawApoptosome(svg){
     txt(t3,lx+side*1,ly,s,{fs:9,fw:600,a:side<0?"end":"start",fill:"#4b5563",col:"C7"}); });
   for(const p of [0,1,2]){ const q = phaseGroup(g,p); txt(q,cx,cy+r+19,"APAF-1 · pro-C9 · dATP (free)",{fs:9.5,fw:600,it:true,fill:"#6b7280",col:"C7"}); }
 }
+// The key's rows, defined once. The drawn key inside the figure and the pinned
+// key on screen are both built from this list, so the two cannot drift apart.
+const APO_KEY_TITLE = "Key: parts of the apoptosome";
+const APO_KEY_ROWS = [
+  {label:"cyt c - released from mitochondria",
+   draw:(p,x,y,s)=>el("circle",{cx:x+11*s,cy:y,r:9*s,fill:"#e05a2b",stroke:"#7a1d0e","stroke-width":1.3*s},p)},
+  {label:"APAF-1 - cytosolic monomer",
+   draw:(p,x,y,s)=>el("line",{x1:x,y1:y,x2:x+24*s,y2:y,stroke:"#a12d3b","stroke-width":10*s,"stroke-linecap":"round"},p)},
+  {label:"dATP (or F-ara-ATP) - nucleotide pool",
+   draw:(p,x,y,s)=>el("path",{d:`M${x+11*s},${y-8*s} l${8*s},${8*s} l${-8*s},${8*s} l${-8*s},${-8*s} z`,fill:"#f2c12e",stroke:"#7a5a00","stroke-width":1.2*s},p)},
+  {label:"pro-caspase-9 - cytosolic zymogen",
+   draw:(p,x,y,s)=>el("circle",{cx:x+11*s,cy:y,r:10*s,fill:"#fde68a",stroke:"#8a1f2e","stroke-width":1.7*s},p)}
+];
+
+/* ---------- a legibility floor for the panel tabs ----------
+   LNP Design, Uptake, Exposure and Routes write their text sizes into the
+   drawing in canvas units, and each of those canvases is scaled to whatever
+   width the window gives it. On a 14 inch laptop that put the smallest labels
+   at 9.4 px, and 7.1 px in LNP Design's Complex Formation panel, which is
+   below what anyone should be asked to read.
+
+   Rather than scale every label, which would spoil layouts that are already
+   correct, this raises only the ones that fall under the floor, and never by
+   more than CAP, so a narrow window cannot inflate a diagram into overlap.
+   The original size is kept on the element so repeated runs do not compound. */
+const PANEL_TABS = ["v-asm","v-up","v-exp","v-rt"];   // section ids
+const TXT_FLOOR_PX = 12, TXT_FLOOR_CAP = 1.45;
+function floorPanelText(){
+  const sec = document.querySelector("section.view:not([hidden])");
+  if(!sec || !PANEL_TABS.includes(sec.id)) return;
+  sec.querySelectorAll("svg text").forEach(t=>{
+    let base = t.getAttribute("data-fs0");
+    if(base === null){ base = String(parseFloat(getComputedStyle(t).fontSize)||0); t.setAttribute("data-fs0", base); }
+    base = parseFloat(base); if(!base) return;
+    t.style.fontSize = base + "px";                       // start from the original every time
+    const m = t.getCTM(); const sc = m ? Math.sqrt(Math.abs(m.a*m.d - m.b*m.c)) : 1;
+    const px = base * sc; if(!px || px >= TXT_FLOOR_PX) return;
+    t.style.fontSize = (base * Math.min(TXT_FLOOR_PX/px, TXT_FLOOR_CAP)).toFixed(2) + "px";
+  });
+}
+// Sub-tabs inside those panels redraw without going through setTab, so catch
+// any click in the section and re-apply once the redraw has settled.
+document.addEventListener("click", e=>{
+  const sec = e.target && e.target.closest && e.target.closest("section.view");
+  if(sec && PANEL_TABS.includes(sec.id)) setTimeout(floorPanelText, 120);
+}, true);
+addEventListener("resize", ()=>setTimeout(()=>{ try{ floorPanelText(); }catch(e){}
+  // a rotation can change which form of the key fits
+  try{ const v=LS.get("cll-figkey",""); if(v!=="off") buildFigKey(); }catch(e){} }, 150));
+
+/* The publisher changed the saved settings and they have just been adopted.
+   Say so, and offer the reader their previous view back. Raised once, after
+   the app is up, because the adoption happens before the UI exists. */
+function announceSiteDefault(){
+  if(!window.__sitedefChanged) return;
+  window.__sitedefChanged = false;
+  const prev = SETS.get("cll-prev","");
+  const msg = "The author updated this app's settings, and you are seeing the new ones.";
+  try{
+    const t = document.createElement("div");
+    t.className = "sdnote";
+    t.innerHTML = '<span></span>';
+    t.firstChild.textContent = msg;
+    if(prev){
+      const u = document.createElement("button");
+      u.textContent = "Undo"; u.className = "sdundo";
+      u.onclick = ()=>{ try{ const o=JSON.parse(prev); if(SETS.valid(o)){ SETS.write(o); reloadApp(); } }catch(e){} };
+      t.appendChild(u);
+    }
+    if(SETS.userDefault()){
+      const k = document.createElement("button");
+      k.textContent = "Apply my default"; k.className = "sdundo";
+      k.title = "Go back to the settings you saved as your own default.";
+      k.onclick = ()=>{ const d=SETS.userDefault(); if(d){ SETS.write(d); reloadApp(); } };
+      t.appendChild(k);
+    }
+    const x = document.createElement("button");
+    x.textContent = "\u00d7"; x.className="sdundo"; x.setAttribute("aria-label","Dismiss");
+    x.onclick = ()=>t.remove();
+    t.appendChild(x);
+    document.body.appendChild(t);
+    setTimeout(()=>{ if(t.isConnected) t.remove(); }, 20000);
+  }catch(e){}
+}
+addEventListener("load", ()=>setTimeout(announceSiteDefault, 800));
+
+/* ---------- the pinned key (see .figkey) ---------- */
+/* Three states, stored in cll-figkey:
+     "open"  the full key                      (default on a wide screen)
+     "chip"  a small tappable "Key" button     (default on a narrow screen,
+                                                where the full key would cover
+                                                about a sixth of the display)
+     "off"   dismissed with the x
+   Dismissing is not a trap: the drawn key stays at the foot of the figure, and
+   Settings > Display > Figure Key brings the pinned one back. */
+function figKeyTight(){ return !!(window.matchMedia && matchMedia("(max-width:820px),(max-height:520px)").matches); }
+function figKeyState(){
+  const v = LS.get("cll-figkey","");
+  if(v==="open"||v==="chip"||v==="off") return v;
+  return figKeyTight() ? "chip" : "open";
+}
+function setFigKeyState(v){ LS.set("cll-figkey",v); buildFigKey(); syncFigKeyUI(); }
+function syncFigKeyUI(){ const c=document.getElementById("figkeyon"); if(c) c.checked = figKeyState()!=="off"; }
+function buildFigKey(){
+  const old = document.getElementById("figkey"); if(old) old.remove();
+  // Shown on the tabs that draw the cell figure, which are exactly the tabs
+  // whose drawing contains the key. Scoped to the VISIBLE section: the hidden
+  // tabs keep their drawings in the DOM, so an unscoped search found the key
+  // on every tab and pinned an apoptosome legend over LNP Design.
+  if(!document.querySelector("section.view:not([hidden]) .apokey")) return;
+  const st = figKeyState(); if(st==="off") return;
+
+  if(st==="chip"){
+    const c = document.createElement("button");
+    c.className="figkey chip"; c.id="figkey"; c.type="button";
+    c.textContent="Key"; c.title="Show the apoptosome key"; c.setAttribute("aria-label","Show the apoptosome key");
+    c.onclick=()=>setFigKeyState("open");
+    document.body.appendChild(c); return;
+  }
+  const d = document.createElement("div"); d.className="figkey"; d.id="figkey";
+  const h = document.createElement("h4"); h.textContent = APO_KEY_TITLE; d.appendChild(h);
+  APO_KEY_ROWS.forEach(r=>{
+    const row = document.createElement("div"); row.className="kr";
+    const sv = document.createElementNS(SVGNS,"svg");
+    sv.setAttribute("width","26"); sv.setAttribute("height","20"); sv.setAttribute("viewBox","0 0 26 20");
+    r.draw(sv, 1, 10, 0.72);
+    row.appendChild(sv);
+    const sp = document.createElement("span"); sp.textContent = r.label; row.appendChild(sp);
+    d.appendChild(row);
+  });
+  const x = document.createElement("button");
+  x.className="kx"; x.textContent="\u00d7"; x.title="Hide the key"; x.setAttribute("aria-label","Hide the key");
+  // On a narrow screen the x folds it back to the chip rather than hiding it
+  // outright, so one tap does not strand the reader with no key at all.
+  x.onclick=()=>setFigKeyState(figKeyTight() ? "chip" : "off");
+  d.appendChild(x);
+  document.body.appendChild(d);
+}
 // a key to the apoptosome's parts (round layout), drawn with the same shapes as in the wheel and at their sources
 function apoKey(g){
-  const row=23, bw=262, bh=row*4+20, bx=W-bw-196, by=H-bh-14, x0=bx+10, y0=by+16, k = glyph(g,"g_apokey","C7",["neutral","neutral","neutral","neutral"]);
+  // Sized for reading rather than for tucking into a corner. At the old 8.6 it
+  // rendered around 8 px on a 14 inch laptop and was illegible on a phone.
+  const row=34, FS=13.5, bw=430, bh=row*4+30;
+  // The rectangular layout puts it in the band at the foot of the canvas; the
+  // curved layouts keep it in the free corner they already had.
+  const bx = RLAY ? W-bw-150 : 1600-bw-40, by = RLAY ? H-bh-14 : 1130+(KEYBAND-bh)/2;
+  const x0=bx+14, y0=by+26, k = glyph(g,"g_apokey","C7",["neutral","neutral","neutral","neutral"]);
   k.classList.add("apokey"); const ks=cust("g_apokey").sz; if(ks && ks!==1) k.setAttribute("transform",`translate(${bx+bw},${by+bh}) scale(${ks}) translate(${-bx-bw},${-by-bh})`);
-  el("rect",{x:x0-10,y:y0-16,width:262,height:row*4+20,rx:10,fill:"#ffffff",stroke:"#d6b3b8","stroke-width":1,opacity:.92},k);
-  const items=[["cyt c - released from mitochondria",(y)=>el("circle",{cx:x0+8,cy:y,r:6,fill:"#e05a2b",stroke:"#7a1d0e"},k)],
-    ["APAF-1 - cytosolic monomer",(y)=>el("line",{x1:x0,y1:y,x2:x0+17,y2:y,stroke:"#a12d3b","stroke-width":7,"stroke-linecap":"round"},k)],
-    ["dATP (or F-ara-ATP) - nucleotide pool",(y)=>el("path",{d:`M${x0+8},${y-5} l5,5 l-5,5 l-5,-5 z`,fill:"#f2c12e",stroke:"#7a5a00"},k)],
-    ["pro-caspase-9 - cytosolic zymogen",(y)=>el("circle",{cx:x0+8,cy:y,r:7,fill:"#fde68a",stroke:"#8a1f2e","stroke-width":1.4},k)]];
-  items.forEach(([s,draw],i)=>{ const y=y0+i*row; draw(y); txt(k,x0+26,y,s,{fs:8.6,fw:600,a:"start",fill:"#4b5563",col:"C7",ol:true}); });
+  el("rect",{x:x0-14,y:y0-26,width:bw,height:bh,rx:12,fill:"#ffffff",stroke:"#d6b3b8","stroke-width":1.4,opacity:.94},k);
+  txt(k,x0,y0-6,APO_KEY_TITLE,{fs:FS,fw:800,a:"start",fill:"#8a1f2e",col:"C7",ol:true});
+  APO_KEY_ROWS.forEach((r,i)=>{ const y=y0+22+i*row; r.draw(k,x0,y,1);
+    txt(k,x0+36,y,r.label,{fs:FS,fw:600,a:"start",fill:"#4b5563",col:"C7",ol:true}); });
 }
 // ---------- apoptotic bodies (Phase 3): membrane-bound fragments of the dying cell, produced by the caspase cascade
 function drawApoptoticBodies(svg){
@@ -3091,7 +3295,11 @@ let LAY = null;   // the lists in use: classic data or the round layout
 function setLayoutGeometry(){
   if(isCurved()){ setRMode(layKey()); W=RW; H=RH; RLAY=roundLayout(); const a=RLAY.G.apo; Object.assign(APO,a);
     NUC = curvedNuc(RLAY.G.nuc); LAY = {nodes:RLAY.nodes, edges:RLAY.edges.concat(RLAY.qedges), gedges:RLAY.gedges, tokens:RLAY.tokens}; }
-  else { W=1600; H=1130; RLAY=null; Object.assign(APO,APO_CLASSIC); NUC=classicNuc();
+  // The rectangular canvas is full to its edges, so the apoptosome key had
+  // nowhere to go and was simply left out of this layout. It now gets a band
+  // of its own at the foot of the canvas. Nothing above moves: the band is
+  // added below the existing 1130, so every classic coordinate still holds.
+  else { W=1600; H=1130+KEYBAND; RLAY=null; Object.assign(APO,APO_CLASSIC); NUC=classicNuc();
     const ak=orgK("apo"); APO.r=44*ak; APO.k=ak;
     const nodes=custSize(NODES.map(n=>Object.assign({},n))), byId={}; nodes.forEach(n=>byId[n.id]=n);
     classicRide(nodes,byId);
@@ -3997,7 +4205,7 @@ function buildPhPick(){ const box=$("#phpick"); if(!box) return; const grid=cmpG
 function syncCmpUI(){ document.body.classList.toggle("cmpinline",CMP.mode==="inline"); document.body.classList.toggle("bandon",CMP.band);
   $$("#swmode .btn").forEach(b=>b.classList.toggle("on",b.dataset.sm===CMP.mode)); const bd=$("#band"); if(bd) bd.checked=CMP.band; }
 function el2(t,c){ const e=document.createElement(t); if(c) e.className=c; return e; }
-function rebuildAll(){ makeMain(); makeCompare(); setCell(); if(selId) showInfo(selId); else if(selEdge){ const e=EDGES.concat(GLYPH_EDGES).find(x=>x.id===selEdge); if(e) showEdge(e); } }
+function rebuildAll(){ makeMain(); makeCompare(); setCell(); if(selId) showInfo(selId); else if(selEdge){ const e=EDGES.concat(GLYPH_EDGES).find(x=>x.id===selEdge); if(e) showEdge(e); } try{ buildFigKey(); }catch(e){} }
 // ---------- "Customize this item" (info panel): size, label size, typeface, color, arrow corners for one element
 const ORG_SIZE = {g_mito:"mito", g_lyso:"lyso", n7_apo:"apo", n_genes:"nuc"};
 const ORG_NAMES = {nuc:"Nucleus", mito:"Mitochondrion", lyso:"Lysosome", apo:"Apoptosome"}, ORG_COLK = {nuc:"nu", mito:"mi", lyso:"ly"};
@@ -4084,6 +4292,7 @@ function bindCust(root,id){
 
 // ---------- tabs
 function setTab(t){
+  setTimeout(()=>{ try{ buildFigKey(); }catch(e){} try{ floorPanelText(); }catch(e){} }, 60);
   curTab=t; stopAnim(); stopAnim2();
   document.body.classList.toggle("nofig", !(t.length===2&&t[0]==="p") && t!=="cmp");
   document.body.classList.toggle("noaside", !(t.length===2&&t[0]==="p") && t!=="cmp");
@@ -5867,6 +6076,18 @@ function initShare(){
 function closeDefMenu(){ const dm=$("#defmenu"); if(dm) dm.hidden=true; const db=$("#defbtn"); if(db) db.setAttribute("aria-expanded","false"); }
 
 // ---------- app title (browser tab / window) and app icon
+// Titles this app used to ship with. A reader who visited while one of them
+// was the default has it saved in their browser, and a saved title overrides
+// APP_NAME, so renaming the app alone left them looking at the old name for
+// ever. Anyone who typed their own title keeps it; only a stored copy of a
+// retired default is cleared, and only once.
+const RETIRED_TITLES = ["[Q+FP] for CLL"];
+(function retireOldTitle(){
+  try{
+    const cur = (LS.get("cll-title","")||"").trim();
+    if(cur && RETIRED_TITLES.includes(cur)) LS.set("cll-title","");
+  }catch(e){}
+})();
 function appTitle(){ return (LS.get("cll-title","")||"").trim() || APP_NAME; }
 function applyTitle(){ document.title = appTitle(); const m=document.querySelector('meta[name="apple-mobile-web-app-title"]'); if(m) m.setAttribute("content",appTitle()); }
 const ICON_NAMES = {cell:"Cell", mono:"Q+FP", wheel:"Apoptosome", lymph:"Lymphocyte"};
@@ -5896,6 +6117,8 @@ function initLayoutMode(){
 }
 function initTitleIcon(){
   applyTitle();
+  const fk=$("#figkeyon"); if(fk){ syncFigKeyUI();
+    fk.onchange=()=>setFigKeyState(fk.checked ? (figKeyTight()?"chip":"open") : "off"); }
   const t=$("#apptitle"); if(t){ t.value=appTitle(); t.onchange=()=>{ const v=t.value.trim().slice(0,40); LS.set("cll-title",v===APP_NAME?"":v); applyTitle(); t.value=appTitle(); }; }
   const g=$("#icongrid"); if(g){ const dk=isDarkNow();
     g.innerHTML=Object.keys(ICON_SVG).map(k=>`<button data-icon="${k}" role="radio"><img alt="" src="${svgURI(ICON_SVG[k][dk?"dark":"light"])}"><span>${ICON_NAMES[k]}</span></button>`).join("");

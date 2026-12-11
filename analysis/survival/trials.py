@@ -24,20 +24,17 @@ import os as _os
 # Same rule as kmlib: the reader supplies the PDFs, CLL_TRIAL_PDFS says where.
 _PDFDIR = _os.environ.get("CLL_TRIAL_PDFS",
                           _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "trials"))
+# The seven reports these scripts read. The names were session upload
+# identifiers, which no reader could reproduce, so they are plain names now.
+# TRIALS.md in this directory gives the citation and DOI for each one, so a
+# reader can obtain the paper and name the file accordingly.
 BASE_CLL10 = _os.path.join(_PDFDIR, "cll10.pdf")
-CLL8 = ("4fa07378-Paper_-_Addition_of_rituximab_to_fludarabine_and_cyclophosphamide_"
-        "in_patients_with_chronic_lymphocytic_leukaemia-_a_randomised_open-label_"
-        "phase_3_trial_Lancet_2010_1809_with_supp.pdf")
-CLL14 = ("5c399c54-Paper_-_Venetoclax_and_Obinutuzumab_in_Patients_with_CLL_and_"
-         "Coexisting_Conditions_NEJM_2019_818_with_supp.pdf")
-ERR = ("219cdc8c-Paper_-_Acalabrutinib_Versus_Ibrutinib_in_Previously_Treated_"
-       "Chronic_Lymphocytic_Leukemia-_Results_of_the_First_Randomized_Phase_III_"
-       "Trial_J_Clin_Oncol_2021_648_with_supp.pdf")
-GLOW = ("c170ed51-Paper_-_Fixed-Duration_Ibrutinib-Venetoclax_in_Patients_with_"
-        "Chronic_Lymphocytic_Leukemia_and_Comorbidities_NEJM_Evid_2022_236.pdf")
-ALPINE = ('7d6dc5e6-Paper_-_Zanubrutinib_or_Ibrutinib_in_Relapsed_or_Refractory_Chronic_Lymphocytic_Leukemia_NEJM_2023_494.pdf')
-MURANO = ("bdc37f64-Paper_-_Venetoclax_Rituximab_in_Relapsed_or_Refractory_"
-          "Chronic_Lymphocytic_Leukemia_NEJM_2018_871.pdf")
+CLL8   = "cll8.pdf"
+CLL14  = "cll14.pdf"
+ERR    = "elevate_rr.pdf"
+GLOW   = "glow.pdf"
+ALPINE = "alpine.pdf"
+MURANO = "murano.pdf"
 
 LANCET_A = (0.59, 0.0, 1.0, 0.07)      # Lancet house pair, used by CLL8 and CLL10
 LANCET_B = (1.0, 0.69, 0.0, 0.09)
