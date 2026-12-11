@@ -134,3 +134,26 @@ Times are from two cores at 2.1 GHz. Anything under a second is left blank.
 | `seq_surface.py` | slow release with transcriptional priming, the last case where a lead could pay | Section 5.3 | 24 s |
 | `seq_test.py` | whether a lead time pays once priming is transcriptional | Section 5.3 | 73 s |
 | `traj3d.py` | data for the three-dimensional state-space figure | Section 2, Figure 1 | 2 s |
+
+### The review paper's trial registry census
+
+This one belongs to the review, not to the kinetic model, and it is the only
+analysis here that does not use the model at all. It needs Python 3.9 or later
+and nothing outside the standard library.
+
+| script | produces | appears in | runtime |
+|---|---|---|---|
+| `census/make_census.py` | the quercetin trial census: screening verdict, phase, status, enrollment and assigned purpose per record | Review, Section 5.3 and Table 2 | under 1 s |
+
+`census/raw_all.json` is the unmodified response ClinicalTrials.gov returned on
+10 December 2026 for interventional studies with quercetin in the intervention
+field. The script reads that file and writes `census/census.csv` and
+`census/census.json`, so it reproduces the published numbers offline and
+without repeating the search. This matters: the registry changes continuously,
+and a repeat of the same search returns a different count, so the deposited
+response and not the query is what makes the numbers checkable.
+
+The assignment of each oncology trial to a purpose was made by hand and is
+written into the script. If you re-run the search and feed in a newer
+response, the script stops with the identifiers of any trial its classification
+does not cover, so new trials are reported rather than silently dropped.

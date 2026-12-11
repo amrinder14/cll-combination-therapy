@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131920">
-<title>[Q+FP] for CLL</title>
+<title>CLL Combination Therapy</title>
 <style>
 :root{--ph0ink:#2f7a5f;--ph1ink:#b0478a;--ph2ink:#a5620f;--ph3ink:#8a1f2e;--accentfill:#2f63b0; --bg:#f6f7f9; --card:#ffffff; --ink:#1f2933; --muted:#5b6673; --line:#e3e6ea; --accent:#2f63b0; --chip:#eef1f5;
   --head:#ffffff; --raised:#ffffff; --hoverline:#b9c2cc; --sel:#1f2933; --selink:#ffffff; --soft:#f8fafc; --cur:#eef5ff; --curline:#bcd4f0;
@@ -607,7 +607,19 @@ a.tablink{color:var(--accent,#1b5e68);font-weight:500}
    directions and the page itself does not scroll. The cap is measured in
    JavaScript (shortFit) because the chrome's height depends on the open tab. */
 body.shortfit header{padding-top:4px;padding-bottom:2px}
-body.landfit header .hrow{display:none}
+/* Hiding the whole row took the title AND every control with it: settings,
+   defaults, info, animate, rotate, full screen, zoom, and the menu button
+   itself, which lives in this row. On a short landscape viewport the app
+   became unusable with no way back, which is the one thing a space-saving
+   layout must not do. The row still collapses, so the figure keeps the
+   height; what stays behind is the menu button, and it brings the controls
+   back. This mirrors what full screen already does with the same button. */
+body.landfit header .hrow h1{display:none}
+body.landfit header .hrow .hbtns{display:none}
+body.landfit header .hrow .menubtn{display:inline-flex}
+body.landfit header .hrow{gap:6px;flex-wrap:nowrap;align-items:center;min-height:0}
+body.landfit.landpin header .hrow .hbtns{display:flex;margin-left:auto}
+body.landfit.landpin header .hrow .menubtn{background:var(--chip)}
 body.landfit .legendrow{max-height:2.1em}
 body.shortfit header h1{font-size:15px;line-height:1.22}
 body.shortfit header .sub{display:none}
@@ -628,8 +640,11 @@ body.shortfit .p2stage{max-height:var(--figcap,none);overflow:auto}
 <meta name="description" content="Interactive signaling maps of a healthy B cell, a CLL cell in its niche, quercetin priming and fludarabine execution, with literature notes.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="[Q+FP] for CLL">
-<meta name="application-name" content="[Q+FP] for CLL">
+<!-- applyTitle() rewrites this at runtime from the app title, so it is set
+     here to the same value it will be given, not to a shorter one. The
+     Android home-screen label is the manifests' short_name instead. -->
+<meta name="apple-mobile-web-app-title" content="CLL Combination Therapy">
+<meta name="application-name" content="CLL Combination Therapy">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
@@ -660,7 +675,7 @@ body.shortfit .p2stage{max-height:var(--figcap,none);overflow:auto}
     </div>
   </div>
   <div class="menus">
-    <div class="sub"><span id="buildstamp" title="The build you are looking at. If this is older than you expect, reload once: the page is fetched fresh whenever you are online.">build 2026-12-05</span> · Quercetin and Fludarabine Phosphate · Phases 0-3 across 8 signaling pathways (C1-C8) plus the two agents</div>
+    <div class="sub"><span id="buildstamp" title="The build you are looking at. If this is older than you expect, reload once: the page is fetched fresh whenever you are online.">build 2026-12-10</span> · Quercetin and Fludarabine Phosphate · Phases 0-3 across 8 signaling pathways (C1-C8) plus the two agents</div>
     <nav role="tablist">
       <button class="tab" role="tab" data-tab="p0">Phase 0 · Healthy</button>
       <button class="tab" role="tab" data-tab="p1">Phase 1 · B-CLL</button>
@@ -1200,7 +1215,7 @@ body.shortfit .p2stage{max-height:var(--figcap,none);overflow:auto}
    <div class="chips"></div>
   </div></details>
   <details class="setsec"><summary>App Title and Icon</summary><div class="setbody">
-   <label class="row">App Title <input type="text" id="apptitle" maxlength="40" aria-label="App title" placeholder="[Q+FP] for CLL"></label>
+   <label class="row">App Title <input type="text" id="apptitle" maxlength="40" aria-label="App title" placeholder="CLL Combination Therapy"></label>
    <p class="muted small">Shown in the browser tab and window title. An installed app keeps the name it was installed with; see the Instruction Manual to rename it.</p>
    <div class="row">App Icon</div>
    <div class="icongrid" id="icongrid" role="radiogroup" aria-label="App icon"></div>
@@ -1232,7 +1247,7 @@ body.shortfit .p2stage{max-height:var(--figcap,none);overflow:auto}
 //  and settings links / files that can be shared and applied to any copy of the app.
 //  Runs first, before anything reads the stored settings.
 // ================================================================
-const APP_NAME = "[Q+FP] for CLL";
+const APP_NAME = "CLL Combination Therapy";
 const SET_FORMAT = "cll-combination-therapy-settings";
 // Share links written before the repository was renamed carry the old tag.
 // Accepting both costs one array and means no saved link ever stops working.
@@ -5570,7 +5585,14 @@ function init(){
   const zgrp=()=>curTab==="cmp"?"cmp":"main";
   $(".zout").onclick=()=>PZ.zoomCenter(zgrp(),1/1.25); $(".zin").onclick=()=>PZ.zoomCenter(zgrp(),1.25);
   $(".fitbtn").onclick=()=>PZ.reset(zgrp());
-  $(".menubtn").onclick=()=>{ if(document.body.classList.contains("fs")){ const pin=!document.body.classList.contains("fspin"); document.body.classList.toggle("fspin",pin); setFsPanels(pin); } else setMenus(true); };
+  $(".menubtn").onclick=()=>{ const b=document.body;
+    if(b.classList.contains("fs")){ const pin=!b.classList.contains("fspin"); b.classList.toggle("fspin",pin); setFsPanels(pin); }
+    // On a short landscape screen the control row is collapsed and this button
+    // is all that is left of it, so here it reveals the controls again.
+    else if(b.classList.contains("landfit")){ const pin=b.classList.toggle("landpin");
+      $$(".menubtn").forEach(x=>x.title=x.ariaLabel = pin?"Hide the controls":"Show the controls");
+      try{ shortFit(); }catch(e){} }
+    else setMenus(true); };
   $(".menux").onclick=()=>{ if(document.body.classList.contains("fs")){ document.body.classList.remove("fspin"); setFsPanels(false); } else setMenus(false); };
   setMenus(true,true);
   // the arrow legend is shared by the single-phase and Compare views
@@ -5615,12 +5637,16 @@ function shortFit(){
   try{ desk = localStorage.getItem("cll-desk") === "1"; }catch(e){}
   const short = !b.classList.contains("fs") && !desk
                 && (vh <= 620 || (coarse && land && vh <= 900));
-  b.classList.toggle("landfit", short && land);
+  const lf = short && land;
+  b.classList.toggle("landfit", lf);
+  if(lf) $$(".menubtn").forEach(x=>x.title=x.ariaLabel =
+      b.classList.contains("landpin") ? "Hide the controls" : "Show the controls");
   const was = b.classList.contains("shortfit");
   b.classList.toggle("shortfit", short);
   if(!short){
     de.style.removeProperty("--figcap");
     b.classList.remove("landfit");
+    b.classList.remove("landpin");
     if(was){ try{ fitSwipe(); if(typeof p2drawCur==="function") p2drawCur(); }catch(e){} }
     return;
   }

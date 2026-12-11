@@ -1,0 +1,192 @@
+{
+ "registry": "ClinicalTrials.gov",
+ "retrieved": "2026-12-10",
+ "query": "intervention = quercetin; study type = interventional; no other filter",
+ "records_retrieved": 132,
+ "quercetin_named_among_interventions": 87,
+ "excluded_not_named": 45,
+ "phase_tallies": {
+  "EARLY_PHASE1": 6,
+  "PHASE1": 21,
+  "PHASE2": 37,
+  "PHASE3": 4,
+  "PHASE4": 4,
+  "NA": 23
+ },
+ "enrollment_records_usable": 85,
+ "enrollment_sum_usable": 5038,
+ "enrollment_no_figure": [
+  "NCT00003365"
+ ],
+ "enrollment_implausible": [
+  [
+   "NCT05456022",
+   1000000
+  ]
+ ],
+ "stopped_early": [
+  [
+   "NCT05297032",
+   "TERMINATED",
+   5,
+   "2022-03-24"
+  ],
+  [
+   "NCT05276895",
+   "SUSPENDED",
+   60,
+   "2022-07-01"
+  ],
+  [
+   "NCT02989129",
+   "WITHDRAWN",
+   0,
+   "2018-04"
+  ],
+  [
+   "NCT00003365",
+   "TERMINATED",
+   null,
+   "1996-08"
+  ],
+  [
+   "NCT04536090",
+   "WITHDRAWN",
+   0,
+   "2022-01"
+  ],
+  [
+   "NCT04258410",
+   "WITHDRAWN",
+   0,
+   "2022-09"
+  ]
+ ],
+ "oncology_records": [
+  "NCT00003365",
+  "NCT00455416",
+  "NCT01538316",
+  "NCT01720147",
+  "NCT01732393",
+  "NCT01912820",
+  "NCT02652052",
+  "NCT02989129",
+  "NCT03476330",
+  "NCT04733534",
+  "NCT05456022",
+  "NCT05680662",
+  "NCT05724329",
+  "NCT06355037",
+  "NCT06615752",
+  "NCT06940297",
+  "NCT07025226"
+ ],
+ "oncology_by_purpose": {
+  "cytotoxic": {
+   "n": 2,
+   "phases": [
+    "EARLY_PHASE1",
+    "PHASE1",
+    "PHASE2"
+   ],
+   "nct": [
+    "NCT05680662",
+    "NCT06615752"
+   ],
+   "enrollment": 299
+  },
+  "senolytic": {
+   "n": 6,
+   "phases": [
+    "EARLY_PHASE1",
+    "PHASE1",
+    "PHASE2"
+   ],
+   "nct": [
+    "NCT02652052",
+    "NCT04733534",
+    "NCT05724329",
+    "NCT06355037",
+    "NCT06940297",
+    "NCT07025226"
+   ],
+   "enrollment": 237
+  },
+  "supportive": {
+   "n": 2,
+   "phases": [
+    "EARLY_PHASE1",
+    "PHASE1",
+    "PHASE2"
+   ],
+   "nct": [
+    "NCT01732393",
+    "NCT02989129"
+   ],
+   "enrollment": 20
+  },
+  "chemoprevention": {
+   "n": 4,
+   "phases": [
+    "NA",
+    "PHASE1",
+    "PHASE2"
+   ],
+   "nct": [
+    "NCT00003365",
+    "NCT01538316",
+    "NCT01720147",
+    "NCT03476330"
+   ],
+   "enrollment": 138
+  },
+  "dietary": {
+   "n": 1,
+   "phases": [
+    "PHASE2"
+   ],
+   "nct": [
+    "NCT00455416"
+   ],
+   "enrollment": 45
+  },
+  "pharmacokinetic": {
+   "n": 1,
+   "phases": [
+    "PHASE1"
+   ],
+   "nct": [
+    "NCT01912820"
+   ],
+   "enrollment": 32
+  },
+  "encapsulated": {
+   "n": 1,
+   "phases": [
+    "PHASE2"
+   ],
+   "nct": [
+    "NCT05456022"
+   ],
+   "enrollment": 0
+  }
+ },
+ "haematological_setting": [
+  "NCT01732393",
+  "NCT02652052",
+  "NCT06940297"
+ ],
+ "antineoplastic_in_haematological_malignancy": 0,
+ "in_cll_by_any_route": 0,
+ "status_tallies": {
+  "COMPLETED": 45,
+  "UNKNOWN": 14,
+  "RECRUITING": 11,
+  "ACTIVE_NOT_RECRUITING": 6,
+  "NOT_YET_RECRUITING": 4,
+  "WITHDRAWN": 3,
+  "TERMINATED": 2,
+  "SUSPENDED": 1,
+  "ENROLLING_BY_INVITATION": 1
+ }
+}

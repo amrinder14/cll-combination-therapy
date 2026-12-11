@@ -6,8 +6,15 @@
  */
 const { chromium } = require('playwright');
 const fs = require('fs');
-const S = JSON.parse(fs.readFileSync('/home/claude/vid/script.json', 'utf8'));
-const OUT = '/home/claude/vid/frames';
+const path = require('path');
+
+/* The video working directory. It held an absolute path from the machine this
+ * was written on, which meant the script shipped here could not run for
+ * anyone else. Set CLL_VIDEO_DIR to point at a directory holding script.json;
+ * it defaults to a "video" directory beside the repository root. */
+const VIDDIR = process.env.CLL_VIDEO_DIR || path.join(__dirname, '..', 'video');
+const S = JSON.parse(fs.readFileSync(path.join(VIDDIR, 'script.json'), 'utf8'));
+const OUT = path.join(VIDDIR, 'frames');
 
 (async () => {
   const b = await chromium.launch();
@@ -164,7 +171,7 @@ const OUT = '/home/claude/vid/frames';
       n++;
     }
   }
-  fs.writeFileSync('/home/claude/vid/frames.json', JSON.stringify(manifest, null, 1));
+  fs.writeFileSync(path.join(VIDDIR, 'frames.json'), JSON.stringify(manifest, null, 1));
   console.log(`captured ${n} frames`);
   if (problems.length) {
     console.log('CAPTION/FRAME MISMATCH:');

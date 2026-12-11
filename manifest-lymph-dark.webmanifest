@@ -1,6 +1,6 @@
 {
- "name": "[Q+FP] for CLL",
- "short_name": "[Q+FP] for CLL",
+ "name": "CLL Combination Therapy",
+ "short_name": "CLL Therapy",
  "id": "./",
  "description": "Quercetin → fludarabine phosphate for CLL: interactive pathway maps of four phases with literature notes.",
  "start_url": "./",
